@@ -1,0 +1,144 @@
+﻿@model HeaderLinksModel
+@using Nop.Core.Domain.Customers
+@inject Nop.Core.IWebHelper webHelper
+
+<div class="header-links">
+    <ul>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksBefore, additionalData = Model })
+        @if (Model.IsAuthenticated)
+        {
+            <li><a href="@Url.RouteUrl("CustomerInfo")" class="ico-account">@T("Account.MyAccount")@*@Model.CustomerName*@</a></li>
+            <li><a href="@Url.RouteUrl("Logout")" class="ico-logout">@T("Account.Logout")</a></li>
+        }
+        else
+        {
+            var returnUrl = Context.Request.Query.TryGetValue("returnUrl", out var url) && !StringValues.IsNullOrEmpty(url)
+            ? url.ToString()
+            : webHelper.GetRawUrl(Context.Request);
+
+            @if (Model.RegistrationType != UserRegistrationType.Disabled)
+            {
+                <li><a href="@Url.RouteUrl("Register", new { returnUrl })" class="ico-register">@T("Account.Register")</a></li>
+            }
+            <li><a href="@Url.RouteUrl("Login", new { returnUrl })" class="ico-login">@T("Account.Login")</a></li>
+        }
+        @if (Model.AllowPrivateMessages)
+        {
+            <li>
+                <a href="@Url.RouteUrl("PrivateMessages", new { tab = "" })" class="ico-inbox">
+                    <span class="inbox-label">@T("PrivateMessages.Inbox")</span>
+                    <span class="inbox-unread">@Model.UnreadPrivateMessages</span>
+                </a>
+                @if (!string.IsNullOrEmpty(Model.AlertMessage))
+                {
+                    //new private message notification
+                    <script type="text/javascript" asp-location="Footer">
+                        $(document).ready(function () {
+                            displayPopupNotification('@Html.Raw(JavaScriptEncoder.Default.Encode(Model.AlertMessage))', 'success', false);
+                        });
+                    </script>
+                }
+            </li>
+        }
+        @if (Model.WishlistEnabled)
+        {
+            <li>
+                <a href="@Url.RouteUrl("Wishlist")" class="ico-wishlist">
+                    <span class="wishlist-label">@T("Wishlist")</span>
+                    <span class="wishlist-qty">@T("Wishlist.HeaderQuantity", Model.WishlistItems)</span>
+                </a>
+            </li>
+        }
+        @if (Model.ShoppingCartEnabled)
+        {
+            <li id="topcartlink">
+                <a href="@Url.RouteUrl("ShoppingCart")" class="ico-cart">
+                    <span class="cart-label">@T("ShoppingCart")</span>
+                    <span class="cart-qty">@T("ShoppingCart.HeaderQuantity", Model.ShoppingCartItems)</span>
+                </a>
+                @await Component.InvokeAsync(typeof(FlyoutShoppingCartViewComponent))
+            </li>
+        }
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksAfter, additionalData = Model })
+    </ul>
+</div>
+@if (Model.IsAuthenticated)
+{
+    <div class="header-logout-mobile">
+        <a href="@Url.RouteUrl("Logout")">
+            <i class="bi bi-box-arrow-left"></i>
+            <span class="label">@T("Account.Logout")</span>
+        </a>
+    </div>
+}
+<div class="header-cart-mobile">
+    <div class="d-flex">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksBefore, additionalData = Model })
+        <!-- Home -->
+        <div class="header-cart-mobile-item p-1 flex-fill">
+            <a href="/">
+                <i class="bi bi-house-fill"></i>
+                <span class="label">خانه</span>
+            </a>
+        </div>
+
+        <div class="header-cart-mobile-item menu-title p-1 flex-fill">
+            <i class="bi bi-menu-button-wide"></i>
+            <span class="label">دسته بندی</span>
+        </div>
+
+        <!-- Basket -->
+        <div class="header-cart-mobile-item p-1 flex-fill">
+            @if (Model.ShoppingCartEnabled)
+            {
+                if (Model.ShoppingCartItems > 0)
+                {
+                    <a href="@Url.RouteUrl("ShoppingCart")" class="ico-cart">
+                        <i class="bi bi-cart3"></i>
+                        <span class="cart-qty-in">@T("ShoppingCart.HeaderQuantity", Model.ShoppingCartItems)</span>
+                        <span class="label">@T("ShoppingCart")</span>
+                    </a>
+                }
+                else
+                {
+                    <a href="@Url.RouteUrl("ShoppingCart")" class="ico-cart">
+                        <i class="bi bi-cart3"></i>
+                        <span class="label">@T("ShoppingCart")</span>
+                    </a>
+                }
+
+                @await Component.InvokeAsync(typeof(FlyoutShoppingCartViewComponent))
+
+            }
+        </div>
+
+        <!-- Login/Logout/Profile -->
+        <div class="header-cart-mobile-item p-1 flex-fill">
+
+            @if (Model.IsAuthenticated)
+            {
+                <a href="@Url.RouteUrl("CustomerInfo")" class="ico-account">
+                    <i class="bi bi-person-fill"></i>
+                    <span class="label">   @T("Account.MyAccount")@*@Model.CustomerName*@</span>
+                </a>
+
+            }
+            else
+            {
+                var returnUrl = Context.Request.Query.TryGetValue("returnUrl", out var url) && !StringValues.IsNullOrEmpty(url)
+                ? url.ToString()
+                : webHelper.GetRawUrl(Context.Request);
+
+                @if (Model.RegistrationType != UserRegistrationType.Disabled)
+                {
+                    @* <a href="@Url.RouteUrl("Register", new { returnUrl })" class="ico-register">@T("Account.Register")</a> *@
+                }
+                <a href="@Url.RouteUrl("Login", new { returnUrl })" class="ico-login">
+                    <i class="bi bi-person-circle"></i>
+                    <span class="label">@T("Account.Login")</span>
+                </a>
+            }
+        </div>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksAfter, additionalData = Model })
+    </div>
+</div>
