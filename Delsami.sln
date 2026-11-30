@@ -200,8 +200,16 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SevenSpikes.Nop.Plugins.AjaxCart", "Plugins\SevenSpikes.Nop.Plugins.AjaxCart\SevenSpikes.Nop.Plugins.AjaxCart.csproj", "{2048859B-4B2C-4B83-BEFF-734B5A2C7438}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SevenSpikes.Nop.Plugins.AjaxFilters", "Plugins\SevenSpikes.Nop.Plugins.AjaxFilters\SevenSpikes.Nop.Plugins.AjaxFilters.csproj", "{146D691C-A9B5-40C9-9640-3AE36172862A}"
+	ProjectSection(ProjectDependencies) = postProject
+		{460ED8C0-128B-4F09-9A1E-67F428D8F45F} = {460ED8C0-128B-4F09-9A1E-67F428D8F45F}
+		{D09834A8-21DC-43FA-882D-878CEA890057} = {D09834A8-21DC-43FA-882D-878CEA890057}
+	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SevenSpikes.Nop.Plugins.AjaxFilters.Pro", "Plugins\SevenSpikes.Nop.Plugins.AjaxFilters.Pro\SevenSpikes.Nop.Plugins.AjaxFilters.Pro.csproj", "{6FAAC741-5CBF-4C90-A0F7-9A99DAA83DB0}"
+	ProjectSection(ProjectDependencies) = postProject
+		{460ED8C0-128B-4F09-9A1E-67F428D8F45F} = {460ED8C0-128B-4F09-9A1E-67F428D8F45F}
+		{D09834A8-21DC-43FA-882D-878CEA890057} = {D09834A8-21DC-43FA-882D-878CEA890057}
+	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SevenSpikes.Nop.Plugins.HtmlWidgets", "Plugins\SevenSpikes.Nop.Plugins.HtmlWidgets\SevenSpikes.Nop.Plugins.HtmlWidgets.csproj", "{7F398B1C-41C7-461F-9516-BE18F06D938B}"
 EndProject
@@ -215,8 +223,18 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Delsami.Plugin.Payments.TorobPay", "Plugins\Delsami.Plugin.Payments.TorobPay\Delsami.Plugin.Payments.TorobPay.csproj", "{42B43E34-D1C9-4B30-85CB-9F5B1C21B45F}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Delsami.Plugin.Payments.Barook", "Plugins\Delsami.Plugin.Payments.Barook\Delsami.Plugin.Payments.Barook.csproj", "{4636BCFC-8DC6-4D53-9753-0E7C747E8B36}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B4123D22-9F10-4C2D-BD09-59D022FFDD76} = {B4123D22-9F10-4C2D-BD09-59D022FFDD76}
+		{D09834A8-21DC-43FA-882D-878CEA890057} = {D09834A8-21DC-43FA-882D-878CEA890057}
+	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Delsami.Plugin.Shipping.IRPost", "Plugins\Delsami.Plugin.Shipping.IRPost\Delsami.Plugin.Shipping.IRPost.csproj", "{95E192FB-797C-4AC2-8FA5-F21246909816}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B4123D22-9F10-4C2D-BD09-59D022FFDD76} = {B4123D22-9F10-4C2D-BD09-59D022FFDD76}
+		{D09834A8-21DC-43FA-882D-878CEA890057} = {D09834A8-21DC-43FA-882D-878CEA890057}
+		{D69C745F-3887-47AB-9D7D-7028F220F14C} = {D69C745F-3887-47AB-9D7D-7028F220F14C}
+		{E4F172D5-715B-4554-A318-5FDB07BDE195} = {E4F172D5-715B-4554-A318-5FDB07BDE195}
+	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Delsami.Plugin.Shipping.Tipax", "Plugins\Delsami.Plugin.Shipping.Tipax\Delsami.Plugin.Shipping.Tipax.csproj", "{41A96457-DC29-4021-AF4E-4806A3BAB1CC}"
 EndProject
