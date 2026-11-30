@@ -1,0 +1,59 @@
+@using SevenSpikes.Nop.Plugins.SaleOfTheDay.Domain
+@using SevenSpikes.Nop.Plugins.SaleOfTheDay.Models
+@model SaleOfTheDayListModel
+@inject SaleOfTheDaySettings saleSettings
+
+@{
+    var now = DateTime.UtcNow;
+    var rtl = await Html.ShouldUseRtlThemeAsync();
+    var showTimers = saleSettings.ShowSpecialPriceCountdownTimer;
+    var timerResourcesKey = "Delsami.SpecialOffers.Timer";
+    var loadTimers = showTimers && Model.SaleOfTheDayOffers.Any(offer =>
+        offer.Products.Any(product => product.SpecialPriceEndDate > now))
+        && !Context.Items.ContainsKey(timerResourcesKey);
+}
+
+@if (loadTimers)
+{
+    Context.Items[timerResourcesKey] = true;
+    <script src="~/Plugins/SevenSpikes.Core/Scripts/sevenspikes.core.min.js" asp-location="Footer"></script>
+    <script src="~/Plugins/SevenSpikes.Nop.Plugins.SaleOfTheDay/Scripts/SaleOfTheDay.countdown.timer.min.js" asp-location="Footer"></script>
+    <input type="hidden" id="saleOfTheDayInfo"
+           data-localization-day="@T("SevenSpikes.Plugins.SaleOfTheDay.Public.Day")" data-localization-days="@T("SevenSpikes.Plugins.SaleOfTheDay.Public.Days")"
+           data-localization-hour="@T("SevenSpikes.Plugins.SaleOfTheDay.Public.Hour")" data-localization-hours="@T("SevenSpikes.Plugins.SaleOfTheDay.Public.Hours")"
+           data-localization-minute="@T("SevenSpikes.Plugins.SaleOfTheDay.Public.Minute")" data-localization-minutes="@T("SevenSpikes.Plugins.SaleOfTheDay.Public.Minutes")"
+           data-localization-second="@T("SevenSpikes.Plugins.SaleOfTheDay.Public.Second")" data-localization-seconds="@T("SevenSpikes.Plugins.SaleOfTheDay.Public.Seconds")" />
+}
+
+@foreach (var offer in Model.SaleOfTheDayOffers.Where(offer => offer.Products.Count > 0))
+{
+    var headingId = $"delsami-special-offer-{offer.Id}";
+    <section class="delsami-special-offer" aria-labelledby="@headingId">
+        <div class="delsami-special-heading">
+            <span class="delsami-special-mark" aria-hidden="true">%</span>
+            <h2 id="@headingId">@(string.IsNullOrWhiteSpace(offer.Title) ? (rtl ? "تخفیف‌های ویژه" : "Special offers") : offer.Title)</h2>
+        </div>
+        <div class="delsami-rail delsami-special-rail">
+            <ul class="delsami-track" tabindex="0" aria-labelledby="@headingId">
+                @foreach (var product in offer.Products)
+                {
+                    var remaining = product.SpecialPriceEndDate - now;
+                    <li class="delsami-special-product">
+                        @await Html.PartialAsync("~/Themes/Traction/Views/Shared/_DelsamiHomeProductCard.cshtml", product.ProductOverviewModel)
+                        @if (showTimers && remaining is { TotalSeconds: > 0 })
+                        {
+                            <div class="sale-item timed-offer">
+                                <div class="countdown-timer" data-time="@((long)remaining.Value.TotalSeconds)">
+                                    <span class="timer-group days"><span class="timer-info-box"></span><span class="timer-info-text"></span></span>
+                                    <span class="timer-group hours"><span class="timer-info-box"></span><span class="timer-info-text"></span></span>
+                                    <span class="timer-group minutes"><span class="timer-info-box"></span><span class="timer-info-text"></span></span>
+                                    <span class="timer-group seconds"><span class="timer-info-box"></span><span class="timer-info-text"></span></span>
+                                </div>
+                            </div>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+}

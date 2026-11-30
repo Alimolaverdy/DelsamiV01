@@ -12,13 +12,15 @@
 	var saleOfTheDayCssFilePath = "~/Plugins/SevenSpikes.Nop.Plugins.SaleOfTheDay/Themes/" + Model.Theme + "/Content/SaleOfTheDay.css";
 
 	var supportRtlClass = string.Empty;
-    var workingTheme = await themeContext.GetWorkingThemeNameAsync();
-    var isDelsamiHome = string.Equals(workingTheme, "Traction", StringComparison.OrdinalIgnoreCase)
-        && string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase);
+    if (string.Equals(await themeContext.GetWorkingThemeNameAsync(), "Traction", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase))
+    {
+        @await Html.PartialAsync("~/Themes/Traction/Views/Shared/_DelsamiSpecialOffers.cshtml", Model)
+        return;
+    }
 
 	var supportRtl = (await workContext.GetWorkingLanguageAsync()).Rtl;
 
-	var settingsTheme = isDelsamiHome ? workingTheme : Model.Theme;
     bool hasAnySpecialPrice = Model.SaleOfTheDayOffers.Any(x => x.Products.Any(p => p.SpecialPriceEndDate.HasValue));
 }
 
@@ -47,23 +49,19 @@
 	@foreach (var offer in Model.SaleOfTheDayOffers)
 	{
 		// Theme settings are with priority
-		var slickSettings = await settingService.GetSettingByKeyAsync<string>($"SaleOfTheDaySettings.SlickSliderSettings-{settingsTheme}");
+		var slickSettings = await settingService.GetSettingByKeyAsync<string>($"SaleOfTheDaySettings.SlickSliderSettings-{Model.Theme}");
 
 		if (string.IsNullOrEmpty(slickSettings))
 		{
-			slickSettings = isDelsamiHome
-                ? "{\"slidesToShow\":5,\"slidesToScroll\":1,\"arrows\":true,\"appendArrows\":\".slick-arrows-{0}\",\"infinite\":false}"
-                : saleOfTheDaySettings.SlickSliderSettings;
+			slickSettings = saleOfTheDaySettings.SlickSliderSettings;
 		}
 
 		// Theme settings are with priority
-		var responsiveSettings = await settingService.GetSettingByKeyAsync<string>($"SaleOfTheDaySettings.SlickSliderResponsiveBreakpoints-{settingsTheme}");
+		var responsiveSettings = await settingService.GetSettingByKeyAsync<string>($"SaleOfTheDaySettings.SlickSliderResponsiveBreakpoints-{Model.Theme}");
 
 		if (string.IsNullOrEmpty(responsiveSettings))
 		{
-			responsiveSettings = isDelsamiHome
-                ? "[{\"breakpoint\":1150,\"settings\":{\"slidesToShow\":4}},{\"breakpoint\":900,\"settings\":{\"slidesToShow\":3}},{\"breakpoint\":650,\"settings\":{\"slidesToShow\":2}}]"
-                : saleOfTheDaySettings.SlickSliderResponsiveBreakpoints;
+			responsiveSettings = saleOfTheDaySettings.SlickSliderResponsiveBreakpoints;
 		}
 
 		// Arrows container HTML ELEMENT must have explicit class name for each offer: slick-arrows-@offer.Id
@@ -107,14 +105,6 @@
 					<div class="sale-item @if (product.SpecialPriceEndDate.HasValue) {
 		    <text>timed-offer</text>
  }">
-                        @{
-                            var oldPrice = product.ProductOverviewModel.ProductPrice.OldPriceValue.GetValueOrDefault();
-                            var price = product.ProductOverviewModel.ProductPrice.PriceValue;
-                        }
-                        @if (isDelsamiHome && price.HasValue && price.Value >= 0 && oldPrice > price.Value)
-                        {
-                            <span class="delsami-offer-discount" dir="ltr">−@((1 - price.Value / oldPrice).ToString("P0"))</span>
-                        }
 						<div class="item-gallery">
 							<div class="item-picture">
 								<a href="@(Url.RouteUrl<Product>( new { SeName = product.ProductOverviewModel.SeName }))" title="@product.ProductOverviewModel.Name">
