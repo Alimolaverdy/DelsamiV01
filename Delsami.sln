@@ -207,6 +207,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SevenSpikes.Nop.Plugins.Aja
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SevenSpikes.Nop.Plugins.AjaxFilters.Pro", "Plugins\SevenSpikes.Nop.Plugins.AjaxFilters.Pro\SevenSpikes.Nop.Plugins.AjaxFilters.Pro.csproj", "{6FAAC741-5CBF-4C90-A0F7-9A99DAA83DB0}"
 	ProjectSection(ProjectDependencies) = postProject
+		{146D691C-A9B5-40C9-9640-3AE36172862A} = {146D691C-A9B5-40C9-9640-3AE36172862A}
 		{460ED8C0-128B-4F09-9A1E-67F428D8F45F} = {460ED8C0-128B-4F09-9A1E-67F428D8F45F}
 		{D09834A8-21DC-43FA-882D-878CEA890057} = {D09834A8-21DC-43FA-882D-878CEA890057}
 	EndProjectSection
@@ -219,8 +220,16 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SevenSpikes.Nop.Plugins.JCa
 	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Delsami.Plugin.Payments.Saman", "Plugins\Delsami.Plugin.Payments.Saman\Delsami.Plugin.Payments.Saman.csproj", "{61707B38-4CB5-4F8D-A668-98828580FBAB}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B4123D22-9F10-4C2D-BD09-59D022FFDD76} = {B4123D22-9F10-4C2D-BD09-59D022FFDD76}
+		{D09834A8-21DC-43FA-882D-878CEA890057} = {D09834A8-21DC-43FA-882D-878CEA890057}
+	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Delsami.Plugin.Payments.TorobPay", "Plugins\Delsami.Plugin.Payments.TorobPay\Delsami.Plugin.Payments.TorobPay.csproj", "{42B43E34-D1C9-4B30-85CB-9F5B1C21B45F}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B4123D22-9F10-4C2D-BD09-59D022FFDD76} = {B4123D22-9F10-4C2D-BD09-59D022FFDD76}
+		{D09834A8-21DC-43FA-882D-878CEA890057} = {D09834A8-21DC-43FA-882D-878CEA890057}
+	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Delsami.Plugin.Payments.Barook", "Plugins\Delsami.Plugin.Payments.Barook\Delsami.Plugin.Payments.Barook.csproj", "{4636BCFC-8DC6-4D53-9753-0E7C747E8B36}"
 	ProjectSection(ProjectDependencies) = postProject
@@ -237,10 +246,23 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Delsami.Plugin.Shipping.IRP
 	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Delsami.Plugin.Shipping.Tipax", "Plugins\Delsami.Plugin.Shipping.Tipax\Delsami.Plugin.Shipping.Tipax.csproj", "{41A96457-DC29-4021-AF4E-4806A3BAB1CC}"
+	ProjectSection(ProjectDependencies) = postProject
+		{D09834A8-21DC-43FA-882D-878CEA890057} = {D09834A8-21DC-43FA-882D-878CEA890057}
+		{D69C745F-3887-47AB-9D7D-7028F220F14C} = {D69C745F-3887-47AB-9D7D-7028F220F14C}
+		{E4F172D5-715B-4554-A318-5FDB07BDE195} = {E4F172D5-715B-4554-A318-5FDB07BDE195}
+	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NopFarsiIR.Payments.Mellat", "Plugins\NopFarsi.Payments.Mellat\NopFarsiIR.Payments.Mellat.csproj", "{194A581C-34B4-4FC9-B9A0-24EBF50B7400}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B4123D22-9F10-4C2D-BD09-59D022FFDD76} = {B4123D22-9F10-4C2D-BD09-59D022FFDD76}
+		{D09834A8-21DC-43FA-882D-878CEA890057} = {D09834A8-21DC-43FA-882D-878CEA890057}
+	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NopFarsi.Payments.Pasargad", "Plugins\NopFarsi.Payments.Pasargad\NopFarsi.Payments.Pasargad.csproj", "{A6A44E64-AF98-4B6F-BD74-9B7FF05D6D96}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B4123D22-9F10-4C2D-BD09-59D022FFDD76} = {B4123D22-9F10-4C2D-BD09-59D022FFDD76}
+		{D09834A8-21DC-43FA-882D-878CEA890057} = {D09834A8-21DC-43FA-882D-878CEA890057}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
