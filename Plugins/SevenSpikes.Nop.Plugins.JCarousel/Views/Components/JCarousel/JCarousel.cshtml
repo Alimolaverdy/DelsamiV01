@@ -79,7 +79,7 @@
         : null;
     var carouselLayoutClass = useHomeProductLayout ? "Delsami-home-carousel" : string.Empty;
     var productWeights = new Dictionary<int, (decimal Minimum, decimal Maximum)>();
-    if (carousel.DataSourceTypeClass == "product-grid" &&
+    if (!useHomeProductLayout && carousel.DataSourceTypeClass == "product-grid" &&
         string.Equals(currentThemeName, "Traction", StringComparison.OrdinalIgnoreCase))
     {
         var missingWeightIds = carousel.Items.Select(item => item.ProductOverviewModel)
@@ -249,13 +249,19 @@
                             @switch (carousel.DataSourceTypeClass)
                             {
                                 case "product-grid":
-                                    @await Html.PartialAsync("_ProductBox", item.ProductOverviewModel, new ViewDataDictionary(ViewData)
+                                    if (useHomeProductLayout)
                                     {
-                                        ["IsHomeCarouselProduct"] = useHomeProductLayout,
-                                        ["CarouselProductWeights"] = productWeights.TryGetValue(item.ProductOverviewModel.Id, out var weights)
-                                            ? weights
-                                            : (item.ProductOverviewModel.Weight, item.ProductOverviewModel.Weight)
-                                    })
+                                        @await Html.PartialAsync("~/Themes/Traction/Views/Shared/_DelsamiHomeProductCard.cshtml", item.ProductOverviewModel)
+                                    }
+                                    else
+                                    {
+                                        @await Html.PartialAsync("_ProductBox", item.ProductOverviewModel, new ViewDataDictionary(ViewData)
+                                        {
+                                            ["CarouselProductWeights"] = productWeights.TryGetValue(item.ProductOverviewModel.Id, out var weights)
+                                                ? weights
+                                                : (item.ProductOverviewModel.Weight, item.ProductOverviewModel.Weight)
+                                        })
+                                    }
                                     break;
                                 case "category-grid":
                                     @await Component.InvokeAsync("JCarouselCategoryBox", item.CategoryModel)
