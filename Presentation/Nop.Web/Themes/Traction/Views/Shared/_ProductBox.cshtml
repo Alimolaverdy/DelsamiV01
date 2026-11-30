@@ -53,7 +53,8 @@
     <div class="picture">
         @if (Model.PictureModels.Count > 1)
         {
-            <div class="swiper" id="swiper-@Model.Id" dir="@Html.GetUIDirection(!await Html.ShouldUseRtlThemeAsync())">
+            var swiperId = $"swiper-{Model.Id}-{Guid.NewGuid():N}";
+            <div class="swiper" id="@swiperId" dir="@Html.GetUIDirection(!await Html.ShouldUseRtlThemeAsync())">
                 <div class="swiper-wrapper">
                     @foreach (var picture in Model.PictureModels)
                     {
@@ -77,7 +78,7 @@
                 <div class="swiper-pagination"></div>
             </div>
             <script asp-location="Footer">
-                new Swiper('#swiper-@(Model.Id)', {
+                new Swiper('#@swiperId', {
                     pagination: {
                         clickable: true,
                         el: '.swiper-pagination',

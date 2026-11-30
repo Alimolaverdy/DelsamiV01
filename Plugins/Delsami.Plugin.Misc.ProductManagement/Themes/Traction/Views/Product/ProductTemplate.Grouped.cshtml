@@ -167,7 +167,7 @@
     var isRestricted = customerRoleIds.Any(x => restrictedRoles.Contains(x));
 }
 
-<div class="page product-details-page np-container">
+<div class="page product-details-page delsami-grouped-product np-container">
     <div class="breadcrumb-container">
         <!-- product breadcrumb -->
         @await Html.PartialAsync("~/Views/Product/_ProductBreadcrumb.cshtml", Model.Breadcrumb)
@@ -496,7 +496,8 @@
                         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsBeforeCollateral, additionalData = Model })
                         */
                     }
-                    @await Html.PartialAsync("~/themes/traction/Views/Product/_ProductSpecifications.cshtml", Model.ProductSpecificationModel)
+                    @await Html.PartialAsync("~/Themes/Traction/Views/Product/_DelsamiSizeGuide.cshtml", Model)
+                    @await Html.PartialAsync("~/Themes/Traction/Views/Product/_ProductSpecifications.cshtml", Model.ProductSpecificationModel)
                     @* @await Html.PartialAsync("_ProductTags", Model.ProductTags)*@
                 </div>
             </div>

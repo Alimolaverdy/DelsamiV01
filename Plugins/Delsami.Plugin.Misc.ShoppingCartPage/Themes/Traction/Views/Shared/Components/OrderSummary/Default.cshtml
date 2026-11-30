@@ -74,7 +74,7 @@
             }
             @*we add enctype = "multipart/form-data" because "File upload" attribute control type requires it*@
             <form asp-route="ShoppingCart" method="post" enctype="multipart/form-data" id="shopping-cart-form">
-                <div class="cart-wrapper">
+                <div class="cart-wrapper delsami-cart-plugin">
                     <div class="">
                         <div class="row">
                             <div class="col-12 col-md-8">
@@ -675,6 +675,7 @@
                             </div>
                             <div class="col-12 col-md-4">
                                 <div class="cart-footer">
+                                    <h2 class="delsami-cart-summary-title">@T("Checkout.OrderSummary")</h2>
                                     @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderSummaryCartFooter, additionalData = Model })
                                     <div class="cart-collaterals">
                                         <div class="deals">

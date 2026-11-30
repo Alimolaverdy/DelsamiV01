@@ -2,12 +2,10 @@
 
 @using Nop.Core.Domain.Catalog;
 
-@if (Model.Groups.SelectMany(g => g.Attributes).ToList().Count > 0)
+@if (Model.Groups.Any(group => group.Attributes.Count > 0))
 {
-    <div class="product-specs-box">
-        <div class="title">
-            <strong>@T("Products.Specs")</strong>
-        </div>
+    <section class="product-specs-box delsami-specs" aria-labelledby="delsami-specifications">
+        <h2 id="delsami-specifications" class="title">@T("Products.Specs")</h2>
         <div class="table-wrapper">
             <table class="data-table">
                 <colgroup>
@@ -32,9 +30,9 @@
                                 var attr = group.Attributes[i];
 
                                 <tr @(i % 2 == 0 ? Html.Raw(" class=\"odd\"") : Html.Raw(" class=\"even\""))>
-                                    <td class="spec-name">
+                                    <th class="spec-name" scope="row">
                                         @attr.Name
-                                    </td>
+                                    </th>
                                     <td class="spec-value">
                                         @for (int j = 0; j < attr.Values.Count; j++)
                                         {
@@ -65,5 +63,5 @@
                 </tbody>
             </table>
         </div>
-    </div>
+    </section>
 }

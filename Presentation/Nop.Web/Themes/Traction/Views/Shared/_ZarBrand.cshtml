@@ -1,4 +1,11 @@
-﻿<a href="@Url.RouteUrl("Homepage")" class="logo zar-logo" aria-label="زر ایران، صفحه اصلی">
-    <span class="zar-logo__arch" aria-hidden="true"><svg class="zar-icon"><use href="@Url.Content("~/Themes/Traction/Content/zariran/icons.svg#sprout")"></use></svg></span>
-    <span class="zar-logo__type"><strong>زر ایران</strong><small>ZAR IRAN · GOLD GALLERY</small></span>
+@inject Nop.Core.Domain.StoreInformationSettings storeInformationSettings
+@inject Nop.Services.Media.IPictureService pictureService
+
+@{
+    var logo = storeInformationSettings.LogoPictureId > 0
+        ? await pictureService.GetPictureUrlAsync(storeInformationSettings.LogoPictureId, showDefaultPicture: false)
+        : null;
+}
+<a href="@Url.RouteUrl("Homepage")" class="logo zar-logo delsami-logo" aria-label="دلسامی، صفحه اصلی">
+    <img src="@(string.IsNullOrEmpty(logo) ? Url.Content("~/Themes/Traction/Content/delsami/logo.svg") : logo)" alt="Delsami" width="205" height="58" />
 </a>

@@ -1,0 +1,13 @@
+@model ProductDetailsModel
+@inject Nop.Web.Factories.ITopicModelFactory topicModelFactory
+
+@{
+    var guide = await topicModelFactory.PrepareTopicModelBySystemNameAsync($"delsami-size-guide-{Model.Id}");
+}
+@if (guide is { IsPasswordProtected: false } && !string.IsNullOrWhiteSpace(guide.Body))
+{
+    <details class="delsami-size-guide">
+        <summary>راهنمای اندازه‌گیری و انتخاب سایز</summary>
+        <div class="delsami-size-guide-body">@Html.Raw(guide.Body)</div>
+    </details>
+}

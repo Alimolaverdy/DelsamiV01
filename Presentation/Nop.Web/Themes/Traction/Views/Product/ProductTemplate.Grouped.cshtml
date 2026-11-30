@@ -12,7 +12,7 @@
 @inject SeoSettings seoSettings
 
 @{
-    Layout = "_ColumnsTwo";
+    Layout = "_ColumnsOne";
 
     //title
     NopHtml.AddTitleParts(!string.IsNullOrEmpty(Model.MetaTitle) ? Model.MetaTitle : Model.Name);
@@ -116,6 +116,7 @@
                         @await Html.PartialAsync("_ProductManufacturers", Model.ProductManufacturers)
                         <!--product reviews-->
                         @await Html.PartialAsync("_ProductReviewOverview", Model.ProductReviewOverview)
+                        @await Html.PartialAsync("_DelsamiSizeGuide", Model)
 
                         @if (showShareButton)
                         {

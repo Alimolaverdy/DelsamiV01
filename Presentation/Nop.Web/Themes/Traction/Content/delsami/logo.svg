@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 116">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#8c500e"/>
+      <stop offset=".3" stop-color="#f6d38d"/>
+      <stop offset=".57" stop-color="#a76c24"/>
+      <stop offset=".84" stop-color="#f8dba3"/>
+      <stop offset="1" stop-color="#b67f32"/>
+    </linearGradient>
+  </defs>
+  <path fill="#13110f" fill-rule="evenodd" d="M7 7h54c39 0 61 19 61 48s-23 48-61 48H7c10-4 14-9 14-19V25C21 16 17 10 7 7Zm38 4v88h13c25 0 40-16 40-44S84 11 58 11Z"/>
+  <path fill="url(#gold)" d="M5 109C-12 81 32 55 62 43c31-13 59-12 60 14-8-18-27-16-54-2C43 69 1 84 5 109Z"/>
+  <path fill="#bd873d" d="M132 17h1.5v83H132zM148 95h125v1.2H148zm142 0h116v1.2H290z"/>
+  <path fill="url(#gold)" d="M282 86c0 6 3 8 9 10-6 1-9 4-9 10-1-6-4-9-10-10 6-2 9-4 10-10Z"/>
+  <text x="146" y="83" fill="#13110f" font-family="Trebuchet MS, Arial, sans-serif" font-size="70" textLength="260" lengthAdjust="spacingAndGlyphs">Delsami</text>
+</svg>
