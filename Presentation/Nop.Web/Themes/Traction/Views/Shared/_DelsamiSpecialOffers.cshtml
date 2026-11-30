@@ -30,8 +30,6 @@
     var headingId = $"delsami-special-offer-{offer.Id}";
     <section class="delsami-special-offer" aria-labelledby="@headingId">
         <div class="delsami-special-heading">
-            <img class="delsami-special-art" src="~/Themes/Traction/Content/delsami/special-offers.webp"
-                 alt="" width="480" height="720" loading="lazy" />
             <span class="delsami-special-mark" aria-hidden="true">%</span>
             <h2 id="@headingId">@(string.IsNullOrWhiteSpace(offer.Title) ? (rtl ? "تخفیف‌های ویژه" : "Special offers") : offer.Title)</h2>
         </div>

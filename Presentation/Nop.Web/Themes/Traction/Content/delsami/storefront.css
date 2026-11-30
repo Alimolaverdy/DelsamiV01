@@ -472,49 +472,17 @@ body.zar-retail .delsami-home-card-link:focus-visible { outline-offset: -3px; }
 }
 
 .delsami-special-heading {
-    position: relative;
-    isolation: isolate;
-    align-self: stretch;
     display: grid;
-    align-content: end;
-    justify-items: start;
-    gap: 8px;
-    min-height: 235px;
-    overflow: hidden;
-    padding: clamp(14px, 2vw, 22px);
-    border: 1px solid #f3d7ac35;
-    border-radius: 14px;
-    background: #241b14;
-    text-align: start;
-}
-
-.delsami-special-art {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.delsami-special-heading::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(0deg, #16100ef5, #16100e75 35%, transparent 66%);
+    justify-items: center;
+    gap: 4px;
+    padding: 10px;
+    text-align: center;
 }
 
 .delsami-special-mark {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border: 1px solid #e5ae67a8;
-    border-radius: 50%;
-    background: #211711dc;
-    color: #f3cc93;
-    font: 700 23px / 1 Arial, sans-serif;
+    font: 800 clamp(70px, 9vw, 126px) / 1 Arial, sans-serif;
+    color: #e4ac61;
+    text-shadow: 0 3px #784226, 0 0 30px #db823759;
 }
 
 .delsami-special-heading h2 {
@@ -591,22 +559,8 @@ body.zar-retail .delsami-special-offer .delsami-special-rail { margin: 0; min-wi
 
 @media (max-width: 720px) {
     .delsami-special-offer { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .delsami-special-heading {
-        display: flex;
-        align-items: center;
-        min-height: 96px;
-        gap: 11px;
-        padding: 14px;
-    }
-
-    .delsami-special-art { object-position: center 54%; }
-    .delsami-special-heading::before {
-        background: linear-gradient(to left, #16100ef5, #16100e9e 55%, #16100e25);
-    }
-
-    .delsami-special-heading:dir(ltr)::before {
-        background: linear-gradient(to right, #16100ef5, #16100e9e 55%, #16100e25);
-    }
+    .delsami-special-heading { display: flex; gap: 10px; padding: 0; text-align: start; }
+    .delsami-special-mark { font-size: 44px; }
     .delsami-special-rail .delsami-track { grid-auto-columns: 46%; }
     .delsami-special-rail .delsami-rail-controls { inset-inline: -9px; }
     .delsami-special-rail .delsami-rail-controls button { width: 32px; height: 32px; }
