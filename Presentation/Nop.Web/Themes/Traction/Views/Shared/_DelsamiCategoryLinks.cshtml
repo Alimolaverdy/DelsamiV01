@@ -1,0 +1,15 @@
+@using Nop.Core.Domain.Catalog
+@model IReadOnlyList<CategorySimpleModel>
+
+@if (Model.Count > 0)
+{
+    <ul>
+        @foreach (var category in Model)
+        {
+            <li>
+                <a href="@(Url.RouteUrl<Category>(new { SeName = category.SeName }))">@category.Name</a>
+                @await Html.PartialAsync("_DelsamiCategoryLinks", category.SubCategories)
+            </li>
+        }
+    </ul>
+}

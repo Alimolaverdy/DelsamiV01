@@ -383,3 +383,98 @@ body.zar-retail .delsami-grouped-product .productGalleryContainer .gallery {
     border-radius: 14px;
     background: white;
 }
+
+body.zar-retail .zar-navigation .delsami-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px clamp(14px, 2vw, 30px);
+    padding-block: 4px;
+}
+
+.delsami-category-menu { flex-shrink: 0; }
+.delsami-category-menu > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background: var(--zar-ink);
+    color: white;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.delsami-category-menu > summary::-webkit-details-marker { display: none; }
+.delsami-category-menu > summary .zar-icon { width: 19px; height: 19px; }
+.delsami-category-menu > summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-inline-start: 4px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+
+.delsami-category-menu[open] > summary::after { transform: rotate(225deg); }
+
+.delsami-category-panel {
+    position: absolute;
+    z-index: 110;
+    inset-block-start: 100%;
+    inset-inline: max(20px, calc((100% - 1360px) / 2));
+    max-height: min(65vh, 620px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(12px, 2.6vw, 32px);
+    border: 1px solid var(--zar-border);
+    border-radius: 0 0 14px 14px;
+    background: white;
+    box-shadow: 0 22px 40px #2019131a;
+    text-align: start;
+}
+
+.delsami-category-panel ul { list-style: none; margin: 0; padding: 0; }
+.delsami-category-panel .delsami-category-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+    align-items: start;
+    gap: 16px;
+}
+
+.delsami-category-groups > li {
+    min-width: 0;
+    padding: 8px 12px;
+    border-inline-start: 2px solid var(--zar-border);
+}
+
+.delsami-category-groups > li > a { font-weight: 700; }
+.delsami-category-groups ul ul { padding-inline-start: 12px; }
+.delsami-category-panel a,
+.delsami-home-link {
+    display: inline-block;
+    padding-block: 5px;
+    overflow-wrap: anywhere;
+}
+
+body.zar-retail .delsami-category-panel a:hover,
+body.zar-retail .delsami-home-link[aria-current] { color: var(--zar-gold-dark); }
+
+@media (max-width: 1199px) {
+    body.zar-retail .zar-navigation .delsami-navigation {
+        display: block;
+        text-align: start;
+    }
+
+    .delsami-category-menu,
+    .delsami-home-link { margin: 8px 20px; }
+    .delsami-category-panel {
+        position: static;
+        max-height: none;
+        margin-block-start: 8px;
+        box-shadow: none;
+        border-radius: 8px;
+    }
+}

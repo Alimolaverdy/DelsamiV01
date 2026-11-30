@@ -12,24 +12,11 @@
 
 <ul class="top-menu">
     @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderMenuBefore, additionalData = Model })
-    @if (Model.DisplayHomepageMenuItem)
-    {
-        <li><a href="@Url.RouteUrl("Homepage")">@T("Homepage")</a></li>
-    }
-    @{
-        var rootCategories = Model.Categories.Where(x => x.IncludeInTopMenu).ToList();
-    }
-    @foreach (var category in rootCategories)
-    {
-        var categoryLineModel = new TopMenuModel.CategoryLineModel
-        {
-            Category = category
-        };
-        @await Html.PartialAsync("_CategoryLine.TopMenu", categoryLineModel)
-    }
-    <li><a href="@Url.RouteUrl("ZarIran.Plugin.Misc.GoldPurchase.Buy")">خرید و فروش طلای آنلاین</a></li>
     @foreach (var topic in Model.Topics)
     {
+        if (string.Equals(topic.Name?.Replace("‌", " ").Trim(), "خرید و فروش طلای آنلاین", StringComparison.Ordinal))
+            continue;
+
         <li><a href="@(Url.RouteUrl<Topic>(new { SeName = topic.SeName }))">@topic.Name</a></li>
     }
     @if (Model.NewProductsEnabled && Model.DisplayNewProductsMenuItem)
@@ -63,15 +50,15 @@
 
     (function($, ssCore) {
         $(document).ready(function () {
-            ssCore.prepareTopMenu();
+            ssCore?.prepareTopMenu();
         });
 
         $(document).on('themeBreakpointPassed7Spikes', function (e) {
             if (!e.isInitialLoad && !window.sevenSpikesTheme) {
-                ssCore.prepareTopMenu();
+                ssCore?.prepareTopMenu();
             }
         });
 
-    })(jQuery, sevenSpikesCore);
+    })(jQuery, window.sevenSpikesCore);
 
 </script>

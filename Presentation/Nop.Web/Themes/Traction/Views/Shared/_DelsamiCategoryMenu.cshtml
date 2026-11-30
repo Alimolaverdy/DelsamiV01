@@ -1,0 +1,28 @@
+@using Nop.Core.Domain.Catalog
+@inject Nop.Web.Factories.ICatalogModelFactory catalogModelFactory
+
+@{
+    var categories = (await catalogModelFactory.PrepareCategorySimpleModelsAsync())
+        .Where(category => category.IncludeInTopMenu)
+        .ToList();
+}
+@if (categories.Count > 0)
+{
+    <details class="delsami-category-menu">
+        <summary>
+            <svg class="zar-icon" aria-hidden="true"><use href="@Url.Content("~/Themes/Traction/Content/zariran/icons.svg#menu")"></use></svg>
+            دسته‌بندی کالاها
+        </summary>
+        <nav class="delsami-category-panel" aria-label="دسته‌بندی کالاها">
+            <ul class="delsami-category-groups">
+                @foreach (var category in categories)
+                {
+                    <li>
+                        <a href="@(Url.RouteUrl<Category>(new { SeName = category.SeName }))">@category.Name</a>
+                        @await Html.PartialAsync("_DelsamiCategoryLinks", category.SubCategories)
+                    </li>
+                }
+            </ul>
+        </nav>
+    </details>
+}

@@ -5,10 +5,12 @@
 @model MegaMenuWidgetModel
 
 @inject IWorkContext workContext;
+@inject Nop.Web.Framework.Themes.IThemeContext themeContext
 
 @{
     var megaMenuCssFilePath = "~/Plugins/SevenSpikes.Nop.Plugins.MegaMenu/Themes/" + Model.Theme + "/Content/MegaMenu.css";
 
+    var isDelsamiNavigation = string.Equals(await themeContext.GetWorkingThemeNameAsync(), "Traction", StringComparison.OrdinalIgnoreCase);
     var supportRtl = (await workContext.GetWorkingLanguageAsync()).Rtl;
 }
 
@@ -34,6 +36,12 @@
             data-enableClickForDropDown="@menu.ShowDropdownsOnClick.ToString().ToLowerInvariant()">
             @foreach (var item in menu.Items)
             {
+                if (isDelsamiNavigation && (item.Type == MenuItemType.Categories
+                    || string.Equals(item.Type.ToString(), "Homepage", StringComparison.OrdinalIgnoreCase)))
+                {
+                    continue;
+                }
+
                 var shouldUseCatalogTemplate = (item.Type == MenuItemType.Categories && item.CatalogTemplate != CatalogTemplate.Simple);
                 var shouldUseManufacturerTemplate = (item.Type == MenuItemType.Manufacturers && item.MaximumNumberOfEntities > 0 && item.CatalogTemplate != CatalogTemplate.Simple);
                 var shouldUseVendorTemplate = (item.Type == MenuItemType.Vendors && item.MaximumNumberOfEntities > 0 && item.CatalogTemplate != CatalogTemplate.Simple);

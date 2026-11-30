@@ -39,3 +39,19 @@ document.querySelectorAll('.delsami-rail').forEach((rail) => {
     new ResizeObserver(updateControls).observe(track);
     updateControls();
 });
+
+const categoryMenu = document.querySelector('.delsami-category-menu');
+if (categoryMenu) {
+    document.addEventListener('click', (event) => {
+        if (categoryMenu.open && !categoryMenu.contains(event.target)) {
+            categoryMenu.open = false;
+        }
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && categoryMenu.open && categoryMenu.contains(document.activeElement)) {
+            event.stopPropagation();
+            categoryMenu.open = false;
+            categoryMenu.querySelector('summary').focus();
+        }
+    }, { capture: true });
+}

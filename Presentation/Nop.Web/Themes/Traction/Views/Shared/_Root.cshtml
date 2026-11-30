@@ -52,7 +52,9 @@
     </div>
     <div class="subheader-wrapper zar-navigation" id="zar-navigation">
         <div class="headerMenuParent np-container">
-            <div class="header-menu">
+            <div class="header-menu delsami-navigation">
+                @await Html.PartialAsync("_DelsamiCategoryMenu")
+                <a class="delsami-home-link" href="@Url.RouteUrl("Homepage")" aria-current="@(isHomePage ? "page" : null)">صفحهٔ اصلی</a>
                 @{
                     var menu = await Component.InvokeAsync("Widget", new { widgetZone = "theme_header_menu" });
                 }

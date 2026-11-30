@@ -3,12 +3,22 @@
 *@
 
 @model MenuItemModel
+@inject Nop.Web.Framework.Themes.IThemeContext themeContext
 
 @{
     var hasSublist = Model.SubItems.Count > 0;
     var hasSublistClass = hasSublist ? "has-sublist" : string.Empty;
     var withSubcategoriesClass = hasSublist ? "with-subcategories" : string.Empty;
     var itemUrl = Plugin.PredefinedPageTypes.Contains(Model.Type) ? Url.RouteUrl(Model.Type.ToString()) : Model.Url;
+
+    if (string.Equals(await themeContext.GetWorkingThemeNameAsync(), "Traction", StringComparison.OrdinalIgnoreCase))
+    {
+        var goldPurchaseUrl = Url.RouteUrl("ZarIran.Plugin.Misc.GoldPurchase.Buy");
+        var isGoldPurchase = string.Equals(Model.Title?.Replace("‌", " ").Trim(), "خرید و فروش طلای آنلاین", StringComparison.Ordinal)
+            || (!string.IsNullOrEmpty(goldPurchaseUrl) && string.Equals(itemUrl, goldPurchaseUrl, StringComparison.OrdinalIgnoreCase));
+        if (isGoldPurchase)
+            return;
+    }
 
     var isCategory = Model.Type == MenuItemType.Categories;
     var rootCategoryClass = string.Empty;
