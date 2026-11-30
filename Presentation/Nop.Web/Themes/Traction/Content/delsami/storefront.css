@@ -478,3 +478,65 @@ body.zar-retail .delsami-home-link[aria-current] { color: var(--zar-gold-dark); 
         border-radius: 8px;
     }
 }
+
+body.zar-retail .delsami-home .jCarouselMainWrapper {
+    margin-block: clamp(22px, 4vw, 48px);
+}
+
+body.zar-retail .delsami-home .Delsami-home-carousel .carousel-item > .item-box {
+    width: 100%;
+    max-width: 252px;
+    margin-inline: 0 auto;
+    float: none;
+    padding-inline: 6px;
+}
+
+.delsami-home-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--zar-border);
+    border-radius: 12px;
+    background: white;
+    text-align: start;
+}
+
+.delsami-home-card-link { display: block; }
+body.zar-retail .delsami-home-card-link:focus-visible { outline-offset: -3px; }
+
+.delsami-home-card-picture {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--zar-blue-light);
+}
+
+.delsami-home-card-picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.delsami-home-card-discount {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-start: 8px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--zar-ink);
+    color: white;
+    font-size: 12px;
+}
+
+.delsami-home-card-info {
+    display: grid;
+    gap: 5px;
+    padding: 10px 12px 13px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.delsami-home-card-info strong { font-weight: 600; }
+.delsami-home-card-info del { color: var(--zar-muted); font-size: 11px; }
+.delsami-home-card-price { color: var(--zar-gold-dark); font-weight: 700; }
+.delsami-home-card-note { padding: 0 12px 8px; font-size: 11px; }

@@ -1,0 +1,49 @@
+@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Tax
+@model ProductOverviewModel
+@inject Nop.Core.IWorkContext workContext
+
+@{
+    var productUrl = Url.RouteUrl<Product>(new { SeName = Model.SeName });
+    var picture = Model.PictureModels.FirstOrDefault();
+    var price = Model.ProductPrice;
+    var hasDiscount = !string.IsNullOrWhiteSpace(price.OldPrice)
+        && price.OldPriceValue is > 0 && price.PriceValue is >= 0
+        && price.PriceValue.Value < price.OldPriceValue.Value;
+}
+<article class="delsami-home-card">
+    <a class="delsami-home-card-link" href="@productUrl">
+        <div class="delsami-home-card-picture">
+            @if (picture != null)
+            {
+                <img src="@picture.ImageUrl" alt="" loading="lazy" />
+            }
+            @if (hasDiscount)
+            {
+                <span class="delsami-home-card-discount" dir="ltr">−@((1 - price.PriceValue.Value / price.OldPriceValue.Value).ToString("P0"))</span>
+            }
+        </div>
+        <div class="delsami-home-card-info">
+            <strong>@Model.Name</strong>
+            @if (hasDiscount)
+            {
+                <del>@price.OldPrice</del>
+            }
+            @if (!string.IsNullOrWhiteSpace(price.Price))
+            {
+                <span class="delsami-home-card-price">@price.Price</span>
+            }
+        </div>
+    </a>
+    @if (price.DisplayTaxShippingInfo)
+    {
+        var includesTax = await workContext.GetTaxDisplayTypeAsync() == TaxDisplayType.IncludingTax;
+        <div class="delsami-home-card-note">
+            @T(includesTax ? "Products.Price.TaxShipping.InclTax" : "Products.Price.TaxShipping.ExclTax", Url.RouteTopicUrl("shippinginfo"))
+        </div>
+    }
+    @if (!string.IsNullOrWhiteSpace(price.BasePricePAngV))
+    {
+        <div class="delsami-home-card-note">@price.BasePricePAngV</div>
+    }
+</article>
