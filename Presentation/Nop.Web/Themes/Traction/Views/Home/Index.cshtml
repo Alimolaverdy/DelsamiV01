@@ -13,15 +13,6 @@
 }
 <main class="page home-page zar-home">
     <div class="page-body">
-        @{
-            var filters = await Component.InvokeAsync(typeof(WidgetViewComponent),
-                new { widgetZone = "home_page_search_widget" });
-        }
-        @if (!string.IsNullOrWhiteSpace(await filters.RenderHtmlContentAsync()))
-        {
-            <div class="zar-home-search np-container">@filters</div>
-        }
-
         @foreach (var zone in new[]
         {
             PublicWidgetZones.HomepageTop,

@@ -85,7 +85,15 @@
         repairCheckoutPresentation();
         var checkoutSteps = document.querySelector('.checkout-page #checkout-steps');
         if (checkoutSteps) new MutationObserver(repairCheckoutPresentation).observe(checkoutSteps, { childList: true, subtree: true });
-
+        // The legacy filter widget repositions its form. Keep it in the designed slot
+        // without rebuilding it, so Kendo instances, tokens and change handlers survive.
+        var filter = document.getElementById('AjaxFiltersProForm');
+        var slot = document.querySelector('.zar-home-search');
+        function placeFilters() {
+            if (filter && slot && filter.parentElement !== slot) slot.appendChild(filter);
+        }
+        placeFilters();
+        window.addEventListener('resize', placeFilters);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();

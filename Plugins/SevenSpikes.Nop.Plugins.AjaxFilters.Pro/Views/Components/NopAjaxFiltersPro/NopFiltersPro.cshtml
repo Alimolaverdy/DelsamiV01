@@ -30,7 +30,7 @@
     var showCategoryAndManufacturerDropdown = Model.UIMode == NopAjaxFiltersProUIMode.CategoryAndManufacturer;
     var showCategorySubcategoryAndManufacturerDropdown = Model.UIMode == NopAjaxFiltersProUIMode.CategorySubcategoryAndManufacturer;
 }
-<form asp-controller="AjaxFiltersProSearch" asp-action="Search" method="post" asp-antiforgery="true" id="AjaxFiltersProForm">
+<form asp-controller="AjaxFiltersProSearch" asp-action="Search" asp-antiforgery="false" id="AjaxFiltersProForm">
     <div class="home-page-filters-wrapper ajax-filters-pro"
          data-showCategoryDropdown="@showCategoryDropdown.ToString().ToLowerInvariant()"
          data-showCategoryAndSubcategoryDropdown="@showCategoryAndSubcategoryDropdown.ToString().ToLowerInvariant()"
@@ -85,10 +85,6 @@
 
 <script asp-location="Footer">
     $(document).ready(function () {
-        if ($('#AjaxFiltersProForm').closest('.zar-home-search').length) {
-            return;
-        }
-
         function checkWindowSize() {
             if ($(window).width() < 1200) {
                 $('#AjaxFiltersProForm').insertAfter('.trusts-mob');
@@ -105,5 +101,32 @@
         $(window).resize(function () {
             checkWindowSize();
         });
+    });
+</script>
+
+<script>
+    const filterForm = document.getElementById('AjaxFiltersProForm');
+
+    filterForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        try {
+            const { fieldName, requestToken } = await getHomepageToken();
+
+            let input = filterForm.elements.namedItem(fieldName);
+            if (!input) {
+                input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = fieldName;
+                filterForm.appendChild(input);
+            }
+
+            input.value = requestToken;
+            HTMLFormElement.prototype.submit.call(filterForm);
+    catch (error) {
+                console.error("Search submit failed:", error);
+                debugger;
+                alert('ارسال جست‌وجو انجام نشد. لطفاً دوباره تلاش کنید.');
+            }
     });
 </script>
