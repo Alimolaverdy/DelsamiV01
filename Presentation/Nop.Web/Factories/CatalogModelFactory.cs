@@ -776,8 +776,6 @@ namespace Nop.Web.Factories
 
             var isFiltering = filterableOptions.Any() || selectedPriceRange?.From is not null;
             await PrepareCatalogProductsAsync(model, products, isFiltering);
-            if (products.TotalCount == 0 && string.IsNullOrEmpty(model.NoResultMessage))
-                model.NoResultMessage = await _localizationService.GetResourceAsync("Catalog.Products.NoResult");
 
             return model;
         }
