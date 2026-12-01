@@ -379,44 +379,44 @@
 
                     </div>
 
-                    <div class="bnpl-list my-4">
-                        <div class="digi-pay">
-                            <div>
-                                <img src="/images/icons/bnpls/digi-pay.svg">
-                            </div>
-                            <div>
-                                <div>امکان پرداخت قسطی با دیجی پی</div>
-                                <div class="description">پرداخت در 4 قسط</div>
-                            </div>
-                        </div>
-                        <div class="torob-pay">
-                            <div>
-                                <img src="/images/icons/bnpls/torob-pay.svg">
-                            </div>
-                            <div>
-                                <div>امکان پرداخت قسطی با ترب‌پی</div>
-                                <div class="description">پرداخت در 4 قسط</div>
-                            </div>
-                        </div>
-                        <div class="tara-pay">
-                            <div>
-                                <img src="/images/icons/bnpls/tara-pay.svg">
-                            </div>
-                            <div>
-                                <div>امکان پرداخت قسطی با تارا</div>
-                                <div class="description">پرداخت در 4 قسط</div>
-                            </div>
-                        </div>
-                        <div class="snapp-pay">
-                            <div>
-                                <img src="/images/icons/bnpls/snapp-pay.svg">
-                            </div>
-                            <div>
-                                <div>امکان پرداخت قسطی با اسنپ پی</div>
-                                <div class="description">پرداخت در 4 قسط</div>
-                            </div>
-                        </div>
-                    </div>
+                    // <div class="bnpl-list my-4">
+                    //     <div class="digi-pay">
+                    //         <div>
+                    //             <img src="/images/icons/bnpls/digi-pay.svg">
+                    //         </div>
+                    //         <div>
+                    //             <div>امکان پرداخت قسطی با دیجی پی</div>
+                    //             <div class="description">پرداخت در 4 قسط</div>
+                    //         </div>
+                    //     </div>
+                    //     <div class="torob-pay">
+                    //         <div>
+                    //             <img src="/images/icons/bnpls/torob-pay.svg">
+                    //         </div>
+                    //         <div>
+                    //             <div>امکان پرداخت قسطی با ترب‌پی</div>
+                    //             <div class="description">پرداخت در 4 قسط</div>
+                    //         </div>
+                    //     </div>
+                    //     <div class="tara-pay">
+                    //         <div>
+                    //             <img src="/images/icons/bnpls/tara-pay.svg">
+                    //         </div>
+                    //         <div>
+                    //             <div>امکان پرداخت قسطی با تارا</div>
+                    //             <div class="description">پرداخت در 4 قسط</div>
+                    //         </div>
+                    //     </div>
+                    //     <div class="snapp-pay">
+                    //         <div>
+                    //             <img src="/images/icons/bnpls/snapp-pay.svg">
+                    //         </div>
+                    //         <div>
+                    //             <div>امکان پرداخت قسطی با اسنپ پی</div>
+                    //             <div class="description">پرداخت در 4 قسط</div>
+                    //         </div>
+                    //     </div>
+                    // </div>
                 </div>
 
                 @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsTop, additionalData = Model })
@@ -722,75 +722,75 @@
 
                     </div>
 
-                    <div class="bnpl-list my-4">
-                        @if (bwdkEnabled && !isRestricted)
-                        {
-                            <digify-clickable-box-modal></digify-clickable-box-modal>
-                            <script src="https://digifycdn.com/front-statics/digify-bwdk-ui-kit/widget-sdk.min.js"
-                                    data-digify-widget async></script>
-                            <script>
-                                // Wait for the SDK script to load before calling init.
-                                const initWidget = () => {
-                                const widget = window?.DigifyWidget?.default;
-                                if (!widget?.init) {
-                                console.error("Digify widget SDK failed to load");
-                                return;
-                                }
-                                                                widget.init({
-                                onButtonClick: () => console.log("button clicked"),
-                                onBoxClick: () => console.log("box clicked"),
-                                logo: "hhttps://www.Delsami.com/images/logo-main.svg",
-                                storeName: "ناب پارتس",
-                                });
-                                };
-                                if (window?.DigifyWidget?.default?.init) {
-                                initWidget();
-                                } else {
-                                const sdkScript = document.querySelector("script[data-digify-widget]");
-                                if (sdkScript) {
-                                sdkScript.addEventListener("load", initWidget);
-                                }
-                                }
-                            </script>
+                    // <div class="bnpl-list my-4">
+                    //     @if (bwdkEnabled && !isRestricted)
+                    //     {
+                    //         <digify-clickable-box-modal></digify-clickable-box-modal>
+                    //         <script src="https://digifycdn.com/front-statics/digify-bwdk-ui-kit/widget-sdk.min.js"
+                    //                 data-digify-widget async></script>
+                    //         <script>
+                    //             // Wait for the SDK script to load before calling init.
+                    //             const initWidget = () => {
+                    //             const widget = window?.DigifyWidget?.default;
+                    //             if (!widget?.init) {
+                    //             console.error("Digify widget SDK failed to load");
+                    //             return;
+                    //             }
+                    //                                             widget.init({
+                    //             onButtonClick: () => console.log("button clicked"),
+                    //             onBoxClick: () => console.log("box clicked"),
+                    //             logo: "hhttps://www.Delsami.com/images/logo-main.svg",
+                    //             storeName: "ناب پارتس",
+                    //             });
+                    //             };
+                    //             if (window?.DigifyWidget?.default?.init) {
+                    //             initWidget();
+                    //             } else {
+                    //             const sdkScript = document.querySelector("script[data-digify-widget]");
+                    //             if (sdkScript) {
+                    //             sdkScript.addEventListener("load", initWidget);
+                    //             }
+                    //             }
+                    //         </script>
 
-                        }
-                        <div class="digi-pay">
-                            <div>
-                                <img src="/images/icons/bnpls/digi-pay.svg">
-                            </div>
-                            <div>
-                                <div>امکان پرداخت قسطی با دیجی پی</div>
-                                <div class="description">پرداخت در 4 قسط</div>
-                            </div>
-                        </div>
-                        <div class="torob-pay">
-                            <div>
-                                <img src="/images/icons/bnpls/torob-pay.svg">
-                            </div>
-                            <div>
-                                <div>امکان پرداخت قسطی با ترب‌پی</div>
-                                <div class="description">پرداخت در 4 قسط</div>
-                            </div>
-                        </div>
-                        <div class="tara-pay">
-                            <div>
-                                <img src="/images/icons/bnpls/tara-pay.svg">
-                            </div>
-                            <div>
-                                <div>امکان پرداخت قسطی با تارا</div>
-                                <div class="description">پرداخت در 4 قسط</div>
-                            </div>
-                        </div>
-                        <div class="snapp-pay">
-                            <div>
-                                <img src="/images/icons/bnpls/snapp-pay.svg">
-                            </div>
-                            <div>
-                                <div>امکان پرداخت قسطی با اسنپ پی</div>
-                                <div class="description">پرداخت در 4 قسط</div>
-                            </div>
-                        </div>
-                    </div>
+                    //     }
+                    //     <div class="digi-pay">
+                    //         <div>
+                    //             <img src="/images/icons/bnpls/digi-pay.svg">
+                    //         </div>
+                    //         <div>
+                    //             <div>امکان پرداخت قسطی با دیجی پی</div>
+                    //             <div class="description">پرداخت در 4 قسط</div>
+                    //         </div>
+                    //     </div>
+                    //     <div class="torob-pay">
+                    //         <div>
+                    //             <img src="/images/icons/bnpls/torob-pay.svg">
+                    //         </div>
+                    //         <div>
+                    //             <div>امکان پرداخت قسطی با ترب‌پی</div>
+                    //             <div class="description">پرداخت در 4 قسط</div>
+                    //         </div>
+                    //     </div>
+                    //     <div class="tara-pay">
+                    //         <div>
+                    //             <img src="/images/icons/bnpls/tara-pay.svg">
+                    //         </div>
+                    //         <div>
+                    //             <div>امکان پرداخت قسطی با تارا</div>
+                    //             <div class="description">پرداخت در 4 قسط</div>
+                    //         </div>
+                    //     </div>
+                    //     <div class="snapp-pay">
+                    //         <div>
+                    //             <img src="/images/icons/bnpls/snapp-pay.svg">
+                    //         </div>
+                    //         <div>
+                    //             <div>امکان پرداخت قسطی با اسنپ پی</div>
+                    //             <div class="description">پرداخت در 4 قسط</div>
+                    //         </div>
+                    //     </div>
+                    // </div>
                 </div>
             </div>
         </div>
