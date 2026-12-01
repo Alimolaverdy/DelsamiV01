@@ -30,6 +30,12 @@
 <script src="~/js/public.accordion.js" asp-location="Footer"></script>
 <script src="~/Plugins/Delsami.Misc.OnePageCheckout/js/public.onepagecheckout.js" asp-location="Footer"></script>
 
+<style>
+    #checkout-steps > #opc-billing[hidden] {
+        display: none !important;
+    }
+</style>
+
 <div class="page checkout-page">
     <div class="page-title">
         @*<div id="vpn-warning">
@@ -78,7 +84,8 @@
             <div class="col-12 col-md-8">
                 @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpcContentBefore, additionalData = Model })
                 <ol class="opc" id="checkout-steps">
-                    <li id="opc-billing" class="tab-section allow">
+                    <li id="opc-billing" class="tab-section allow"
+                        hidden="@(Model.DisableBillingAddressCheckoutStep && Model.BillingAddress.ExistingAddresses.Any() && !Model.BillingAddress.NewAddressPreselected)">
                         <div id="checkout-step-billing" class="step a-item">
                             <form id="co-billing-form" action="" method="post" asp-antiforgery="true">
                                 <div id="checkout-billing-load">
