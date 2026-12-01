@@ -3,7 +3,7 @@
     <div class="header-links-wrapper zar-header-row np-container">
         <div class="zar-header-tools">
             <button type="button" class="zar-icon-button zar-menu-toggle" aria-label="باز کردن دسته‌بندی‌ها" aria-controls="zar-navigation" aria-expanded="false"><svg class="zar-icon" aria-hidden="true"><use href="@Url.Content("~/Themes/Traction/Content/storefront/icons.svg#menu")"></use></svg></button>
-            <button type="button" class="zar-icon-button zar-search-toggle" aria-label="جست‌وجوی محصولات" aria-controls="zar-search-panel" aria-expanded="false"><svg class="zar-icon" aria-hidden="true"><use href="@Url.Content("~/Themes/Traction/Content/storefront/icons.svg#search")"></use></svg></button>
+            @await Html.PartialAsync("_StorefrontSearch")
             @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderSelectors })
         </div>
         @await Component.InvokeAsync(typeof(LogoViewComponent))

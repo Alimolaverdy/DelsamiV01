@@ -1,0 +1,73 @@
+@using Nop.Core.Caching
+@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Common
+@using Nop.Data
+@using Nop.Data.Extensions
+@inject CatalogSettings catalogSettings
+@inject IStoreContext storeContext
+@inject IWorkContext workContext
+@inject Nop.Services.Localization.ILocalizationService localization
+@inject IRepository<SearchTerm> searchTerms
+@inject IStaticCacheManager cache
+
+@if (catalogSettings.ProductSearchEnabled)
+{
+    var language = await workContext.GetWorkingLanguageAsync();
+    var store = await storeContext.GetCurrentStoreAsync();
+    var defaults = language.Rtl ? "مانتو|شلوار|کیف زنانه|کفش مردانه|پیراهن|تیشرت" : "Coat|Trousers|Handbag|Men's shoes|Shirt|T-shirt";
+    var terms = (await localization.GetResourceAsync("Delsami.Search.SuggestionTerms", language.Id,
+            logIfNotFound: false, defaultValue: defaults))
+        .Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .Take(12)
+        .ToArray();
+
+    var popular = Array.Empty<string>();
+    if (terms.Length > 0)
+    {
+        var prefix = NopEntityCacheDefaults<SearchTerm>.AllPrefix;
+        var key = cache.PrepareKeyForDefaultCache(new CacheKey(prefix + "delsami.suggestions.{0}.{1}.{2}", prefix),
+            store.Id, language.Id, string.Join("|", terms));
+        popular = await cache.GetAsync(key, async () =>
+        {
+            // Search terms are user-entered. Only publish terms approved for this storefront.
+            var ranked = await searchTerms.Table
+                .Where(term => term.StoreId == store.Id && term.Count > 0 && terms.Contains(term.Keyword))
+                .GroupBy(term => term.Keyword)
+                .Select(group => new { Keyword = group.Key, Count = group.Sum(term => term.Count) })
+                .OrderByDescending(term => term.Count)
+                .ThenBy(term => term.Keyword)
+                .Select(term => term.Keyword)
+                .ToListAsync();
+
+            return ranked.Select(keyword => terms.FirstOrDefault(term => string.Equals(term, keyword, StringComparison.OrdinalIgnoreCase)))
+                .Where(term => term != null).Distinct(StringComparer.OrdinalIgnoreCase).Take(6).ToArray();
+        });
+    }
+
+    var suggestions = popular.Length > 0 ? popular : terms.Take(6).ToArray();
+    var title = popular.Length > 0
+        ? await localization.GetResourceAsync("Delsami.Search.Popular", language.Id, logIfNotFound: false,
+            defaultValue: language.Rtl ? "جست‌وجوهای پرطرفدار" : "Popular searches")
+        : await localization.GetResourceAsync("Delsami.Search.Suggestions", language.Id, logIfNotFound: false,
+            defaultValue: language.Rtl ? "پیشنهادهای جست‌وجو" : "Suggested searches");
+
+    <div class="delsami-header-search">
+        <div class="delsami-search-backdrop" hidden aria-hidden="true"></div>
+        <div class="search-box store-search-box delsami-search-box" role="search" aria-label="@T("Search.SearchBox.Text.Label")">
+            @await Component.InvokeAsync(typeof(SearchBoxViewComponent))
+            @if (suggestions.Length > 0)
+            {
+                <section class="delsami-search-suggestions" aria-labelledby="delsami-search-suggestions-title" hidden>
+                    <h2 id="delsami-search-suggestions-title">@title</h2>
+                    <ul>
+                        @foreach (var term in suggestions)
+                        {
+                            <li><a href="@Url.RouteUrl("ProductSearch", new { q = term })">@term</a></li>
+                        }
+                    </ul>
+                </section>
+            }
+        </div>
+    </div>
+}
