@@ -29,15 +29,6 @@
         {
             <div class="add-to-cart-panel">
                 <label asp-for="EnteredQuantity" asp-postfix=":" class="qty-label"></label>
-                @if (Model.AllowedQuantities.Count > 0)
-                {
-                    <script asp-location="Footer">
-                        var quantitySteps = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(@Model.AllowedQuantities));
-                        quantitySteps = quantitySteps.map(x => Number(x.Value));
-                        quantitySteps.unshift(0);
-                    </script>
-                }
-
                 <link rel="stylesheet" href="~/plugins/Delsami.Misc.ShoppingCartPage/Content/Style.css" />
                 <button type="button" class="change-quantity-button decrease-quantity@(Model.ProductId)">-</button>
                 <input asp-for="EnteredQuantity" id="product_enteredQuantity_@Model.ProductId" class="qty-input qty-input-@(Model.ProductId)" type="text" aria-label=@T("Products.Qty.AriaLabel") />
@@ -47,11 +38,14 @@
 
 
                 <script asp-location="Footer">
-                    var customerCartItems;
-                    var addToCartButtonFinderInterval;
-
-                    //when a customer clicks 'Enter' button we submit the "add to cart" button (if visible)
                     jQuery(document).ready(function () {
+                        const productId = @Model.ProductId;
+                        const addButton = $('#add-to-cart-button-@Model.ProductId');
+                        const quantityInput = $('#product_enteredQuantity_@Model.ProductId');
+                        const addUrl = '@Url.RouteUrl("AddProductToCart-Details", new { productId = Model.ProductId, shoppingCartTypeId = (int)ShoppingCartType.ShoppingCart })';
+                        const quantitySteps = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllowedQuantities))
+                            .map(option => Number(option.Value));
+                        if (quantitySteps.length) quantitySteps.unshift(0);
 
                         let tmpProductPriceNode = $($('.product-price')[0]).clone();
                         jQuery(tmpProductPriceNode).find('i').remove();
@@ -59,19 +53,20 @@
                         jQuery('.mobile-price').html(tmpProductPriceNode)
 
 
-                        addToCartButtonFinderInterval = setInterval(function () {
-                            if (jQuery("#add-to-cart-button-@(Model.ProductId)").length > 0) {
-                                clearInterval(addToCartButtonFinderInterval);
-
-                                checkCustomerCartItems();
+                        addButton.on('click', function () {
+                            const request = AjaxCart.addproducttocart_details(addUrl, '#product-details-form');
+                            if (request) {
+                                request.done(function (response) {
+                                    if (response.success) checkCustomerCartItems();
+                                });
                             }
-                        }, 100);
+                        });
 
+                        checkCustomerCartItems();
 
                         function updateCartItemQuantity(id, newQuantity) {
                             let productVariantLine = jQuery(".product-variant-line[data-productid='" + id + "']");
 
-                            jQuery(productVariantLine).find('.add-to-cart-panel button.change-quantity-button').addClass('disabled').attr('disabled', 'disabled');
                             jQuery(productVariantLine).find('.add-to-cart-panel button.change-quantity-button').addClass('disabled').attr('disabled', 'disabled');
                             jQuery(productVariantLine).find('.add-to-cart-panel input.qty-input').addClass('disabled d-none').attr('disabled', 'disabled');
                             jQuery(productVariantLine).find('.add-to-cart-panel button.add-to-cart-button[data-productid="' + id + '"]').addClass('disabled').attr('disabled', 'disabled');
@@ -84,31 +79,21 @@
                                 __RequestVerificationToken: jQuery('input[name="__RequestVerificationToken"]').val()
                             }
 
-                            var ajaxCart = jQuery.ajax({
+                            jQuery.ajax({
                                 type: "POST",
-                                url: "shoppingCart/updatequantity",
+                                url: '@Url.RouteUrl("UpdateQuantity")',
                                 data: postData
-                            }, function (response) {
-
                             }).done(function (response) {
-
-                            }).fail(function (response) {
-
-                            }).always(function (response) {
-                                if (!response.IsSucceed) {
-                                    if (response.ForceRefresh) {
-                                        alert()
-                                        window.location.reload();
-                                        return;
-                                    }
-                                    for (let i = 0; i < response.Warnings.length; i++) {
-                                        alert(response.Warnings[i]);
-                                    }
+                                if (!response.IsSucceed && !response.ForceRefresh) {
+                                    (response.Warnings || []).forEach(warning => {
+                                        if (warning) alert(warning);
+                                    });
                                 }
-
+                            }).fail(function () {
+                                alert('تغییر تعداد کالا انجام نشد. دوباره تلاش کنید.');
+                            }).always(function () {
                                 checkCustomerCartItems();
 
-                                jQuery(productVariantLine).find('.add-to-cart-panel button.change-quantity-button').removeAttr('disabled').removeClass('disabled');
                                 jQuery(productVariantLine).find('.add-to-cart-panel button.change-quantity-button').removeAttr('disabled').removeClass('disabled');
                                 jQuery(productVariantLine).find('.add-to-cart-panel input.qty-input').removeAttr('disabled').removeClass('disabled d-none');
                                 jQuery(productVariantLine).find('.add-to-cart-panel button.add-to-cart-button[data-productid="' + id + '"]').removeAttr('disabled').removeClass('disabled');
@@ -131,45 +116,19 @@
                         }
 
                         function checkCustomerCartItems() {
-                            var ajaxCart = jQuery.ajax("/api/cart")
+                            jQuery.ajax({ url: '@Url.Content("~/api/cart")', cache: false })
                                 .done(function (data) {
-                                    customerCartItems = data;
-                                    let totalCartQuantity = 0;
-
-                                    jQuery(customerCartItems.items).each(function (i, e) {
-                                        totalCartQuantity += e.quantity;
-                                    });
+                                    const totalCartQuantity = data.items.reduce((total, item) => total + item.quantity, 0);
                                     updateCartItemQuantityTotal(totalCartQuantity);
 
+                                    const currentItem = data.items.find(item => item.productId === productId);
+                                    const productVariantLine = addButton.closest('.product-variant-line');
 
-                                    //if not undefiend, the product is in the basket
-                                    let currentItem = customerCartItems.items.filter((item) => item.productId == @Model.ProductId)[0];
-                                    let productVariantLine = jQuery(".product-variant-line[data-productid='" + @Model.ProductId + "']");
-
-                                    if (currentItem !== undefined) { //is this item in the cart
-                                        //update quantity
-                                        jQuery(productVariantLine).find("#product_enteredQuantity_@Model.ProductId").val(currentItem.quantity);
-
-                                        jQuery(productVariantLine).find('.add-to-cart-panel button.change-quantity-button').removeClass('d-none');
-                                        jQuery(productVariantLine).find('.add-to-cart-panel button.change-quantity-button').removeClass('d-none');
-                                        jQuery(productVariantLine).find('.add-to-cart-panel input.qty-input').removeClass('d-none');
-                                        jQuery(productVariantLine).find('.add-to-cart-panel button.add-to-cart-button[data-productid="' + @Model.ProductId + '"]').addClass('d-none');
-                                    } else {
-                                        jQuery(productVariantLine).find('.add-to-cart-panel button.change-quantity-button').addClass('d-none');
-                                        jQuery(productVariantLine).find('.add-to-cart-panel button.change-quantity-button').addClass('d-none');
-                                        jQuery(productVariantLine).find('.add-to-cart-panel input.qty-input').addClass('d-none');
-                                        jQuery(productVariantLine).find('.add-to-cart-panel button.add-to-cart-button').removeClass('d-none');
-                                    }
-
-                                        //binding click to add-to-cart button
-                                    jQuery(productVariantLine).find('.add-to-cart-panel button.add-to-cart-button[data-productid="' + @Model.ProductId + '"]').click(function () {
-                                        jQuery(this).addClass('d-none');
-                                        jQuery(productVariantLine).find('.add-to-cart-panel button.change-quantity-button').removeClass('d-none');
-                                        jQuery(productVariantLine).find('.add-to-cart-panel button.change-quantity-button').removeClass('d-none');
-                                        jQuery(productVariantLine).find('.add-to-cart-panel input.qty-input').removeClass('d-none');
-
-                                        setTimeout(checkCustomerCartItems, 300);
-                                    });
+                                    const inCart = currentItem !== undefined;
+                                    quantityInput.val(inCart ? currentItem.quantity : @Model.EnteredQuantity);
+                                    productVariantLine.find('.add-to-cart-panel button.change-quantity-button, .add-to-cart-panel input.qty-input')
+                                        .toggleClass('d-none', !inCart);
+                                    addButton.toggleClass('d-none', inCart);
                                 })
                                 .fail(function () {
                                     console.error("error");
@@ -182,7 +141,7 @@
                             var currentVal = parseInt($(".qty-input-@(Model.ProductId)").val());
                             currentVal--;
                             if (currentVal > 0) {
-                            if (typeof quantitySteps !== 'undefined') {
+                            if (quantitySteps.length) {
                                     currentVal = quantitySteps.filter(x => x <= currentVal).pop();
                                 }
                             } else {
@@ -193,7 +152,7 @@
                             updateCartItemQuantity(@Model.ProductId, currentVal);
 
                             if (currentVal <= 0) {
-                                if (typeof quantitySteps !== 'undefined') {
+                                if (quantitySteps.length) {
                                     $(".qty-input-@(Model.ProductId)").val(quantitySteps[1]);
                                 } else {
                                     $(".qty-input-@(Model.ProductId)").val(1);
@@ -205,7 +164,7 @@
                             var currentVal = parseInt($(".qty-input-@(Model.ProductId)").val());
                             currentVal++;
 
-                        if (typeof quantitySteps !== 'undefined') {
+                        if (quantitySteps.length) {
                                 if (currentVal <= Math.max.apply(null, quantitySteps))
                                     currentVal = quantitySteps.find(x => x >= currentVal);
                                 else
@@ -213,7 +172,6 @@
                             }
 
                             $(".qty-input-@(Model.ProductId)").val(currentVal);
-                            console.log('inc');
 
                             updateCartItemQuantity(@Model.ProductId, currentVal);
 
@@ -221,7 +179,7 @@
                                                                         });
 
                         $("#@Html.IdFor(model => model.EnteredQuantity)").on("keydown", function (event) {
-                            if (event.keyCode == 13) {
+                            if (event.keyCode == 13 && !addButton.hasClass('d-none')) {
                                 $("#add-to-cart-button-@Model.ProductId").trigger("click");
                                 return false;
                             }
@@ -260,10 +218,7 @@
                     <button type="button"
                             id="add-to-cart-button-@Model.ProductId"
                             class="button-1 add-to-cart-button customer-add-to-cart-button"
-                            data-productid="@Model.ProductId"
-                            onclick="
-                                                                                            AjaxCart.addproducttocart_details_mob('@Url.RouteUrl("AddProductToCart-Details", new { productId = Model.ProductId, shoppingCartTypeId = (int)ShoppingCartType.ShoppingCart })', '#product-details-form');
-                                                                                            return false;">
+                            data-productid="@Model.ProductId">
                         @addToCartText
                     </button>
                 }

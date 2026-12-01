@@ -53,7 +53,7 @@ var AjaxCart = {
         }
         this.setLoadWaiting(true);
 
-        $.ajax({
+        return $.ajax({
             cache: false,
             url: urladd,
             data: $(formselector).serialize(),
