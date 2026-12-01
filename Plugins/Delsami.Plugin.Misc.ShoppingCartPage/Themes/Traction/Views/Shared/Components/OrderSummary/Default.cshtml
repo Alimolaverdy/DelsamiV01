@@ -302,13 +302,13 @@
                                                     }
                                                     else
                                                     {
-                                                    <button type="button" class="increase-quantity@(item.Id)">
-                                                        <img src="/icons/Delsami-icon-pack/Plus-Black.svg" />
+                                                    <button type="button" class="increase-quantity@(item.Id)" aria-label="@T("ShoppingCart.Quantity") +">
+                                                        <svg class="zar-icon" aria-hidden="true"><use href="@Url.Content("~/Themes/Traction/Content/storefront/icons.svg#plus")"></use></svg>
                                                     </button>
                                                     <input name="itemquantity@(item.Id)" id="itemquantity@(item.Id)" type="text" value="@(item.Quantity)" class="qty-input" aria-label="@T(" ShoppingCart.Quantity")" />
                                                     <div id="dots-spinner@(item.Id)" class="dots-spinner" style="display: none;"></div>
-                                                    <button type="button" class="decrease-quantity@(item.Id)">
-                                                        <img src="/icons/Delsami-icon-pack/Minus-Black.svg" />
+                                                    <button type="button" class="decrease-quantity@(item.Id)" aria-label="@T("ShoppingCart.Quantity") −">
+                                                        <svg class="zar-icon" aria-hidden="true"><use href="@Url.Content("~/Themes/Traction/Content/storefront/icons.svg#minus")"></use></svg>
                                                     </button>
 
                                                     <script asp-location="Footer">
@@ -663,9 +663,9 @@
                                                     }
                                                     }
 
-                                                    <a href="javascript:void(0);" class="remove" onclick="removeItem(@item.ProductId,@item.Id)">
-                                                        <img src="/icons/Delsami-icon-pack/Trash.svg" />
-                                                    </a>
+                                                    <button type="button" class="delsami-cart-remove remove-btn@(item.Id)" aria-label="@T("ShoppingCart.Remove")" onclick="removeItem(@item.ProductId,@item.Id)">
+                                                        <svg class="zar-icon" aria-hidden="true"><use href="@Url.Content("~/Themes/Traction/Content/storefront/icons.svg#trash")"></use></svg>
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>

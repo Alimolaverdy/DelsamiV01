@@ -1076,3 +1076,26 @@ body.zar-retail .delsami-sort-buttons button[aria-pressed="true"] {
 @media (max-width: 600px) {
     .delsami-sort-buttons { flex-basis: 100%; }
 }
+
+body.zar-retail .shopping-cart-page .cart-total :is(.tax-value, .tax-rate) {
+    display: none;
+}
+
+body.zar-retail .shopping-cart-page .delsami-cart-remove {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--zar-border);
+    border-radius: 50%;
+    background: var(--zar-cream);
+    color: var(--zar-ink);
+    cursor: pointer;
+}
+
+body.zar-retail .shopping-cart-page :is(.quantity button, .delsami-cart-remove) .zar-icon {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+}
