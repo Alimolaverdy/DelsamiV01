@@ -65,6 +65,8 @@ var Checkout = {
             this.nextSave = null;
             nextSave();
         }
+
+        $('#checkout-pay').prop('disabled', Boolean(this.loadWaiting || keepDisabled) || !$('#opc-confirm_order').hasClass('allow'));
     },
 
     gotoSection: function (section) {

@@ -31,12 +31,21 @@
 <script src="~/Plugins/Delsami.Misc.OnePageCheckout/js/public.onepagecheckout.js" asp-location="Footer"></script>
 
 <style>
-    #checkout-steps > #opc-billing[hidden] {
+    #checkout-steps > li[hidden],
+    #checkout-steps > li:not(.allow),
+    .checkout-page[data-checkout-stage="shipping"] [data-stage="payment"],
+    .checkout-page[data-checkout-stage="payment"] [data-stage="shipping"] {
         display: none !important;
+    }
+
+    .checkout-page .checkout-back-link {
+        display: inline-block;
+        margin-top: 12px;
+        text-decoration: underline;
     }
 </style>
 
-<div class="page checkout-page">
+<div class="page checkout-page" data-checkout-stage="shipping">
     <div class="page-title">
         @*<div id="vpn-warning">
         <h5 class="alert-heading">@T("Delsami.Plugin.Misc.OnePageCheckout.VPNAlertTitle")⚠️ ‌‌VPN فعال است !⚠️</h5>
@@ -77,14 +86,14 @@
         });
         </script>
         *@
-        <h1>@T("Checkout")</h1>
+        <h1><span data-stage="shipping">اطلاعات ارسال</span><span data-stage="payment">@T("Checkout")</span></h1>
     </div>
     <div class="page-body checkout-data">
         <div class="row">
             <div class="col-12 col-md-8">
                 @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpcContentBefore, additionalData = Model })
                 <ol class="opc" id="checkout-steps">
-                    <li id="opc-billing" class="tab-section allow"
+                    <li id="opc-billing" data-stage="shipping" class="tab-section allow"
                         hidden="@(Model.DisableBillingAddressCheckoutStep && Model.BillingAddress.ExistingAddresses.Any() && !Model.BillingAddress.NewAddressPreselected)">
                         <div id="checkout-step-billing" class="step a-item">
                             <form id="co-billing-form" action="" method="post" asp-antiforgery="true">
@@ -108,7 +117,7 @@
 
                                 <button id="save-billing-address-button" type="button" class="button-1" style="display: none" onclick="Billing.saveEditAddress('@(storeLocation)checkout/SaveEditBillingAddress/'); return false;">@T("Common.Save")</button>
 
-                                <button type="button" name="save" class="button-1 new-address-next-step-button" onclick="Billing.save()">@T("Common.Continue")</button>
+                                <button type="button" name="save" class="button-1 new-address-next-step-button" onclick="Billing.save()">تأیید و ادامه</button>
 
                                 <span class="please-wait" id="billing-please-wait" style="display: none;">@T("Common.LoadingNextStep")</span>
                             </div>
@@ -118,7 +127,7 @@
                     {
                         if (Model.ShippingRequired)
                         {
-                            <li id="opc-shipping" class="tab-section">
+                            <li id="opc-shipping" data-stage="shipping" class="tab-section">
                                 <div id="checkout-step-shipping" class="step a-item">
                                     @if (bwdkEnabled && !isRestricted)
                                     {
@@ -190,19 +199,13 @@
 
                                         <button id="save-shipping-address-button" type="button" class="button-1" style="display: none" onclick="Shipping.saveEditAddress('@(storeLocation)checkout/SaveEditShippingAddress/'); return false;">@T("Common.Save")</button>
 
-                                        <button type="button" class="button-1 new-address-next-step-button" onclick="Shipping.save()">@T("Common.Continue")</button>
+                                        <button type="button" class="button-1 new-address-next-step-button" onclick="Shipping.save()">تأیید و ادامه</button>
                                         <span id="shipping-please-wait" class="please-wait" style="display: none;"> @T("Common.LoadingNextStep")</span>
                                     </div>
                                 </div>
                             </li>
-                            <li id="opc-shipping_method" class="tab-section">
+                            <li id="opc-shipping_method" data-stage="shipping" class="tab-section">
 
-
-                                <div class="choosed-address-container">
-                                    <h2 class="title">@T("Address")</h2>
-                                    <div class="choosed-address">
-                                    </div>
-                                </div>
 
                                 <div>
                                     <h2 class="title">@T("Checkout.ShippingMethod")</h2>
@@ -223,14 +226,14 @@
                                             <p class="back-link">
                                                 <a href="#" onclick="Checkout.back(); return false;"><small>&laquo; </small>@T("Common.Back")</a>
                                             </p>
-                                            <button type="button" class="button-1 shipping-method-next-step-button" onclick="ShippingMethod.save()">@T("Common.Continue")</button>
+                                            <button type="button" class="button-1 shipping-method-next-step-button" onclick="ShippingMethod.save()">تأیید و ادامه</button>
                                             <span id="shipping-method-please-wait" class="please-wait" style="display: none;">@T("Common.LoadingNextStep")</span>
                                         </div>
                                     </form>
                                 </div>
                             </li>
                         }
-                        <li id="opc-payment_method" class="tab-section">
+                        <li id="opc-payment_method" data-stage="payment" class="tab-section">
                             <div>
                                 <h2 class="title">@T("Checkout.PaymentMethod")</h2>
                             </div>
@@ -251,12 +254,12 @@
                                     <p class="back-link">
                                         <a href="#" onclick="Checkout.back(); return false;"><small>&laquo; </small>@T("Common.Back")</a>
                                     </p>
-                                    <button type="button" name="save" class="button-1 payment-method-next-step-button" onclick="PaymentMethod.save()">@T("Common.Continue")</button>
+                                    <button type="button" name="save" class="button-1 payment-method-next-step-button" onclick="PaymentMethod.save()">تأیید و ادامه</button>
                                     <span class="please-wait" id="payment-method-please-wait" style="display: none;">@T("Common.LoadingNextStep")</span>
                                 </div>
                             </div>
                         </li>
-                        <li id="opc-payment_info" class="tab-section" style="display:none">
+                        <li id="opc-payment_info" data-stage="payment" class="tab-section">
                             <div>
                                 <h2 class="title">@T("Checkout.PaymentInfo")</h2>
                             </div>
@@ -273,7 +276,7 @@
                                     <p class="back-link">
                                         <a href="#" onclick="Checkout.back(); return false;"><small>&laquo; </small>@T("Common.Back")</a>
                                     </p>
-                                    <button type="button" class="button-1 payment-info-next-step-button" onclick="PaymentInfo.save()">@T("Common.Continue")</button>
+                                    <button type="button" class="button-1 payment-info-next-step-button" onclick="PaymentInfo.save()">تأیید و ادامه</button>
                                     <span class="please-wait" id="payment-info-please-wait" style="display: none;">@T("Common.LoadingNextStep")</span>
                                 </div>
                             </div>
@@ -303,15 +306,13 @@
                 <div class="order-info-confirm">
                     @await Component.InvokeAsync(typeof(OrderTotalsViewComponent), new { isEditable = false })
 
-                    <div class="buttons d-none d-xl-block" id="confirm-order-buttons-container">
-                        <p class="back-link d-none">
-                            <a href="@Url.RouteUrl("ShoppingCart")"><small>&laquo; </small>@T("Common.Back")</a>
-                        </p>
-                        <button type="button" class="button-1 next-step-button continue-to-shpping-methods" style="display:none">@T("Checkout.ContinueToShppingMethods")</button>
-                        <button type="button" class="button-1 next-step-button continue-to-payment-methods" style="display:none">@T("Checkout.ContinueToPaymentMethods")</button>
-                        <button type="button" class="button-1 confirm-order-next-step-button" style="display:none">@T("Checkout.ConfirmButton")</button>
+                    <div class="buttons" id="confirm-order-buttons-container">
+                        <button type="button" class="button-1" id="checkout-continue" data-stage="shipping">تأیید و ادامه</button>
+                        <button type="button" class="button-1" id="checkout-pay" data-stage="payment" disabled>پرداخت</button>
                         <span class="please-wait" id="confirm-order-please-wait" style="display: none;">@T("Checkout.SubmittingOrder")</span>
                     </div>
+                    <button type="button" class="button-1" id="checkout-edit-shipping" data-stage="payment">بازگشت به اطلاعات ارسال</button>
+                    <a class="checkout-back-link" href="@Url.RouteUrl("ShoppingCart")">بازگشت به سبد خرید</a>
                 </div>
             </div>
         </div>
@@ -335,87 +336,50 @@
                     Billing.save();
                 }
 
-                $(".confirm-order-next-step-button").on("click", function () {
+                const checkoutPage = $('.checkout-page[data-checkout-stage]');
+                const paymentSteps = '#opc-payment_method.allow, #opc-payment_info.allow, #opc-confirm_order.allow';
 
-                    // $.ajax({
-                    //     url: "https://api.ipify.org?format=json",
-                    //     type: 'GET',
-                    //     timeout: 1000, // 1 ثانیه
-                    //     success: function (result) {
-                    //         ipAddress = result.ip;
+                function showStage(stage) {
+                    checkoutPage.attr('data-checkout-stage', stage);
+                }
 
-                    // var selectedRadioButton = $("input[name='deliveryDateTimesRadioGroup']:checked");
-                    // if (!selectedRadioButton.val()) {
-                    //     alert('@T("Resanehlab.Plugin.OrderFulfillment.DeliveryScheduling.AvailableDeliveryDateTime.MustBeSelectedAtLeastOne")');
-                    //     return false;
-                    // }
-                    // else {
-                    //     var shippingMethodCapacityId = selectedRadioButton.parent().attr("data-shippingmethod-capacity-id");
-                    //     var deliveryDateOnUtc = selectedRadioButton.parent().attr("data-deliverydate-on-utc");
-                    //     var deliveryTime = selectedRadioButton.parent().attr("data-delivery-time");
-                    //     var availableDeliveryTimeRangeId = selectedRadioButton.parent().attr("data-available-delivery-time-range-id");
-                    //     var selectedShippingOption = $('input[name=shippingoption]:checked').val();
+                function navigateToStage(stage) {
+                    history.pushState({ checkoutStage: stage }, '', stage === 'payment' ? '#choose-payment-method' : '#opc-billing');
+                    showStage(stage);
+                }
 
-                    //     var elem = this;
+                $(window).on('popstate', function () {
+                    showStage(location.hash === '#choose-payment-method' && $(paymentSteps).length ? 'payment' : 'shipping');
+                });
 
-                    //     $.ajax({
-                    //         url: '@Url.Action("CheckAvailabilityForSelectedDateTime", "DeliveryScheduling")',
-                    //         data: { shippingMethodCapacityId: shippingMethodCapacityId, deliveryDateOnUtc: deliveryDateOnUtc, availableDeliveryTimeRangeId: availableDeliveryTimeRangeId, deliveryTime: deliveryTime, selectedShippingOption: selectedShippingOption },
-                    //         type: 'post',
-                    //         success: function (data) {
-                    //             if (data.Success) {
-                    //                 // $(elem).data('onclick').call(elem, event || window.event);
-                    //                 ConfirmOrder.save();
-                    //             }
-                    //             else {
-                    //                 alert('@T("Resanehlab.Plugin.OrderFulfillment.DeliveryScheduling.AvailableDeliveryDateTime.NoLongerAvailable")');
-                    //                 return false;
-                    //             }
-                    //         },
-                    //         complete: {},
-                    //         error: function (data) {
-                    //             alert('Error happend!');
-                    //             return false;
-                    //         },
-                    //     });
-                    // }
+                $('#checkout-continue').on('click', function () {
+                    if (Checkout.loadWaiting) return;
 
-                    if (Checkout.loadWaiting || !$('#opc-confirm_order').hasClass('allow')) return;
-                    ConfirmOrder.save();
+                    if ($('input[name="shippingoption"].shipping-method-22:checked, input[name="shippingoption"].shipping-method-27:checked').length &&
+                        !$('input[name="deliveryDateTimesRadioGroup"]:checked').length) {
+                        alert('زمان ارسال انتخاب نشده است');
+                        return;
+                    }
 
-                    // $.ajax({
-                    //     url: "https://api.ipify.org?format=json",
-                    //     type: 'GET',
-                    //     timeout: 1000, // 1 ثانیه
-                    //     success: function (result) {
-                    //         ipAddress = result.ip;
+                    if ($(paymentSteps).length) {
+                        navigateToStage('payment');
+                    } else if ($('#opc-shipping_method.allow').length) {
+                        ShippingMethod.save();
+                    } else if ($('#opc-shipping.allow').length) {
+                        Shipping.save();
+                    } else {
+                        Billing.save();
+                    }
+                });
 
+                $('#checkout-edit-shipping').on('click', function () {
+                    if (!Checkout.loadWaiting) navigateToStage('shipping');
+                });
 
-                    //         $.ajax({
-                    //             url: "/Plugins/OnePageCheckout/CheckUserVpn?ipAddress=" + ipAddress,
-                    //             type: 'GET',
-                    //             success: function (result) {
-                    //                 if (result.isVpn) {
-                    //                     alert("@T("Delsami.Plugin.Misc.OnePageCheckout.VPNAlertDescription")");
-                    //                     var price = $(".order-total .cart-total-right").text();
-                    //                     $(".order-total-value-mobile").text(price)
-                    //                     $(".fake-checkout-button").show();
-
-                    //                 }
-                    //                 else {
-                    //                     ConfirmOrder.save();
-                    //                 }
-                    //             },
-                    //             error: function (xhr, status, error) {
-                    //                 console.log("Error checking VPN status:", error);
-                    //             }
-                    //         });
-                    //     },
-                    //     error: function (xhr, status, error) {
-                    //         ConfirmOrder.save();
-                    //     }
-                    // });
-
+                $('#checkout-pay').on('click', function () {
+                    if (!Checkout.loadWaiting && $('#opc-confirm_order').hasClass('allow')) {
+                        ConfirmOrder.save();
+                    }
                 });
 
                 let ajaxTimeout = null;
