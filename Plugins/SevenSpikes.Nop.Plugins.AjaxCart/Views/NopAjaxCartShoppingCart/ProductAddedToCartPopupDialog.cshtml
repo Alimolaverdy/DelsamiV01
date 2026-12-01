@@ -27,9 +27,6 @@
         </div>
     </div>
     <div class="productAddedToCartWindowSummary">
-@*
-        <a class="continueShoppingLink" href="#">@T("SevenSpikes.NopAjaxCart.ShoppingCartNotificationBoxContinueShopping")</a> here
-*@
 	@if (Model.MiniShoppingCart.DisplayCheckoutButton)
 {
     var checkoutUrl = "";
@@ -50,7 +47,7 @@
 }
 
 <div class="continueShopping">
-    <button type="submit" class="button-2 continueShopping-button" onclick="setLocation('@Url.RouteUrl("HomePage")');">
+    <button type="button" class="button-2 continueShopping-button continueShoppingLink">
         @T("SevenSpikes.NopAjaxCart.ShoppingCartNotificationBoxContinueShopping")
     </button>
 </div>

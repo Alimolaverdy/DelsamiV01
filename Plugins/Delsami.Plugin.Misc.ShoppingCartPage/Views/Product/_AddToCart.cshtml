@@ -40,8 +40,9 @@
                 <script asp-location="Footer">
                     jQuery(document).ready(function () {
                         const productId = @Model.ProductId;
-                        const addButton = $('#add-to-cart-button-@Model.ProductId');
                         const quantityInput = $('#product_enteredQuantity_@Model.ProductId');
+                        const panel = quantityInput.closest('.add-to-cart-panel');
+                        const addButtonSelector = 'button.add-to-cart-button[data-productid="' + productId + '"]';
                         const addUrl = '@Url.RouteUrl("AddProductToCart-Details", new { productId = Model.ProductId, shoppingCartTypeId = (int)ShoppingCartType.ShoppingCart })';
                         const quantitySteps = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllowedQuantities))
                             .map(option => Number(option.Value));
@@ -53,7 +54,7 @@
                         jQuery('.mobile-price').html(tmpProductPriceNode)
 
 
-                        addButton.on('click', function () {
+                        panel.on('click', addButtonSelector + ':not(.nopAjaxCartProductVariantAddToCartButton)', function () {
                             const request = AjaxCart.addproducttocart_details(addUrl, '#product-details-form');
                             if (request) {
                                 request.done(function (response) {
@@ -62,16 +63,19 @@
                             }
                         });
 
+                        $(document).on('nopAjaxCartProductAddedToCartEvent nopAjaxCartButtonsAddedEvent', function (event) {
+                            if (event.productId == null || Number(event.productId) === productId) {
+                                checkCustomerCartItems();
+                            }
+                        });
+
                         checkCustomerCartItems();
 
                         function updateCartItemQuantity(id, newQuantity) {
-                            let productVariantLine = jQuery(".product-variant-line[data-productid='" + id + "']");
-
-                            jQuery(productVariantLine).find('.add-to-cart-panel button.change-quantity-button').addClass('disabled').attr('disabled', 'disabled');
-                            jQuery(productVariantLine).find('.add-to-cart-panel input.qty-input').addClass('disabled d-none').attr('disabled', 'disabled');
-                            jQuery(productVariantLine).find('.add-to-cart-panel button.add-to-cart-button[data-productid="' + id + '"]').addClass('disabled').attr('disabled', 'disabled');
-                            jQuery(productVariantLine).find('.dots-spinner').removeClass('d-none');
-
+                            const controls = panel.find('button.change-quantity-button, input.qty-input, ' + addButtonSelector);
+                            const spinner = panel.find('.dots-spinner');
+                            controls.prop('disabled', true);
+                            spinner.removeClass('d-none');
 
                             let postData = {
                                 productId: id,
@@ -79,11 +83,18 @@
                                 __RequestVerificationToken: jQuery('input[name="__RequestVerificationToken"]').val()
                             }
 
+                            let reloadRequested = false;
                             jQuery.ajax({
                                 type: "POST",
                                 url: '@Url.RouteUrl("UpdateQuantity")',
                                 data: postData
                             }).done(function (response) {
+                                if (response.IsSucceed && newQuantity === 0) {
+                                    reloadRequested = true;
+                                    window.location.reload();
+                                    return;
+                                }
+
                                 if (!response.IsSucceed && !response.ForceRefresh) {
                                     (response.Warnings || []).forEach(warning => {
                                         if (warning) alert(warning);
@@ -92,12 +103,12 @@
                             }).fail(function () {
                                 alert('تغییر تعداد کالا انجام نشد. دوباره تلاش کنید.');
                             }).always(function () {
-                                checkCustomerCartItems();
+                                if (reloadRequested) return;
 
-                                jQuery(productVariantLine).find('.add-to-cart-panel button.change-quantity-button').removeAttr('disabled').removeClass('disabled');
-                                jQuery(productVariantLine).find('.add-to-cart-panel input.qty-input').removeAttr('disabled').removeClass('disabled d-none');
-                                jQuery(productVariantLine).find('.add-to-cart-panel button.add-to-cart-button[data-productid="' + id + '"]').removeAttr('disabled').removeClass('disabled');
-                                jQuery(productVariantLine).find('.dots-spinner').addClass('d-none');
+                                checkCustomerCartItems().always(function () {
+                                    controls.prop('disabled', false);
+                                    spinner.addClass('d-none');
+                                });
                             });
                         }
 
@@ -116,19 +127,18 @@
                         }
 
                         function checkCustomerCartItems() {
-                            jQuery.ajax({ url: '@Url.Content("~/api/cart")', cache: false })
+                            return jQuery.ajax({ url: '@Url.Content("~/api/cart")', cache: false })
                                 .done(function (data) {
                                     const totalCartQuantity = data.items.reduce((total, item) => total + item.quantity, 0);
                                     updateCartItemQuantityTotal(totalCartQuantity);
 
                                     const currentItem = data.items.find(item => item.productId === productId);
-                                    const productVariantLine = addButton.closest('.product-variant-line');
 
                                     const inCart = currentItem !== undefined;
                                     quantityInput.val(inCart ? currentItem.quantity : @Model.EnteredQuantity);
-                                    productVariantLine.find('.add-to-cart-panel button.change-quantity-button, .add-to-cart-panel input.qty-input')
+                                    panel.find('button.change-quantity-button, input.qty-input')
                                         .toggleClass('d-none', !inCart);
-                                    addButton.toggleClass('d-none', inCart);
+                                    panel.find(addButtonSelector).toggleClass('d-none', inCart);
                                 })
                                 .fail(function () {
                                     console.error("error");
@@ -138,26 +148,11 @@
 
 
                         $(".decrease-quantity@(Model.ProductId)").on("click", function () {
-                            var currentVal = parseInt($(".qty-input-@(Model.ProductId)").val());
-                            currentVal--;
-                            if (currentVal > 0) {
-                            if (quantitySteps.length) {
-                                    currentVal = quantitySteps.filter(x => x <= currentVal).pop();
-                                }
-                            } else {
-                                currentVal = 0;
-                            }
-
-                            $(".qty-input-@(Model.ProductId)").val(currentVal);
-                            updateCartItemQuantity(@Model.ProductId, currentVal);
-
-                            if (currentVal <= 0) {
-                                if (quantitySteps.length) {
-                                    $(".qty-input-@(Model.ProductId)").val(quantitySteps[1]);
-                                } else {
-                                    $(".qty-input-@(Model.ProductId)").val(1);
-                                }
-                            }
+                            const desiredQuantity = Math.max(0, Number(quantityInput.val()) - 1);
+                            const newQuantity = quantitySteps.length
+                                ? Math.max(...quantitySteps.filter(quantity => quantity <= desiredQuantity))
+                                : desiredQuantity;
+                            updateCartItemQuantity(productId, newQuantity);
                         });
 
                         $(".increase-quantity@(Model.ProductId)").on("click", function () {
@@ -171,16 +166,15 @@
                                     currentVal = Math.max.apply(null,quantitySteps);
                             }
 
-                            $(".qty-input-@(Model.ProductId)").val(currentVal);
-
                             updateCartItemQuantity(@Model.ProductId, currentVal);
 
                     @* checkCustomerCartItems(); *@
                                                                         });
 
                         $("#@Html.IdFor(model => model.EnteredQuantity)").on("keydown", function (event) {
+                            const addButton = panel.find(addButtonSelector);
                             if (event.keyCode == 13 && !addButton.hasClass('d-none')) {
-                                $("#add-to-cart-button-@Model.ProductId").trigger("click");
+                                addButton.trigger("click");
                                 return false;
                             }
                         });
