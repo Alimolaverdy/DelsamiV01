@@ -231,8 +231,9 @@ var Billing = {
     },
 
     initializeCountrySelect: function () {
-        if ($('#opc-billing').has('select[data-trigger="country-select"]')) {
-            $('#opc-billing select[data-trigger="country-select"]').countrySelect();
+        var countrySelect = $('#opc-billing select[data-trigger="country-select"]');
+        if (countrySelect.length && $.fn.countrySelect) {
+            countrySelect.countrySelect();
         }
     },
 
@@ -531,8 +532,9 @@ var Shipping = {
     },
 
     initializeCountrySelect: function () {
-        if ($('#opc-shipping').has('select[data-trigger="country-select"]')) {
-            $('#opc-shipping select[data-trigger="country-select"]').countrySelect();
+        var countrySelect = $('#opc-shipping select[data-trigger="country-select"]');
+        if (countrySelect.length && $.fn.countrySelect) {
+            countrySelect.countrySelect();
         }
     },
 

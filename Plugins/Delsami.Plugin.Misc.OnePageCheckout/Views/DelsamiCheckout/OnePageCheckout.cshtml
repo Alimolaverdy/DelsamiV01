@@ -80,7 +80,7 @@
                 <ol class="opc" id="checkout-steps">
                     <li id="opc-billing" class="tab-section allow">
                         <div id="checkout-step-billing" class="step a-item">
-                            <form id="co-billing-form" action="" method="post">
+                            <form id="co-billing-form" action="" method="post" asp-antiforgery="true">
                                 <div id="checkout-billing-load">
                                     @await Html.PartialAsync("~/Plugins/Delsami.Misc.OnePageCheckout/Views/DelsamiCheckout/OpcBillingAddress.cshtml", Model.BillingAddress)
                                     @*billing address content will be loaded here*@
@@ -158,7 +158,7 @@
 
                                         </script>
                                     }
-                                    <form action="" id="co-shipping-form" method="post">
+                                    <form action="" id="co-shipping-form" method="post" asp-antiforgery="true">
                                         <div id="checkout-shipping-load">
                                             @*shipping address content will be loaded here*@
                                         </div>
@@ -201,7 +201,7 @@
                                     <h2 class="title">@T("Checkout.ShippingMethod")</h2>
                                 </div>
                                 <div id="checkout-step-shipping-method" class="step a-item">
-                                    <form id="co-shipping-method-form" action="" method="post">
+                                    <form id="co-shipping-method-form" action="" method="post" asp-antiforgery="true">
                                         <div id="checkout-shipping-method-load">
                                             @*shipping methods content will be loaded here*@
                                         </div>
@@ -228,7 +228,7 @@
                                 <h2 class="title">@T("Checkout.PaymentMethod")</h2>
                             </div>
                             <div id="checkout-step-payment-method" class="step a-item">
-                                <form action="" id="co-payment-method-form" method="post">
+                                <form action="" id="co-payment-method-form" method="post" asp-antiforgery="true">
                                     <div id="checkout-payment-method-load">
                                         @*payment methods content will be loaded here*@ Payment is not required
                                     </div>
@@ -254,7 +254,7 @@
                                 <h2 class="title">@T("Checkout.PaymentInfo")</h2>
                             </div>
                             <div id="checkout-step-payment-info" class="step a-item">
-                                <form action="" id="co-payment-info-form" method="post">
+                                <form action="" id="co-payment-info-form" method="post" asp-antiforgery="true">
                                     <div id="checkout-payment-info-load">
                                         @*payment info content will be loaded here*@ Payment is not required
                                     </div>
@@ -316,12 +316,18 @@
             Accordion.init('checkout-steps', '.step-title', true);
             Accordion.openSection('#opc-billing');
             Checkout.init('@(storeLocation)cart/');
-            if (Billing.disableBillingAddressCheckoutStep) {
-                Accordion.hideSection('#opc-billing');
-                Billing.save();
-            }
-
             $(document).ready(function () {
+                const billingAddress = $('#billing-address-select');
+                billingAddress.on('change', function () {
+                    if (this.value) {
+                        Billing.save();
+                    }
+                });
+
+                if (billingAddress.val()) {
+                    Billing.save();
+                }
+
                 $(".confirm-order-next-step-button").on("click", function () {
 
                     // $.ajax({
