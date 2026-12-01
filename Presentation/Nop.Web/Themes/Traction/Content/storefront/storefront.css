@@ -1096,3 +1096,34 @@ body.zar-retail .shopping-cart-page :is(.quantity button, .delsami-cart-remove) 
     height: 18px;
     vertical-align: middle;
 }
+
+
+.grouped-product-gallery {
+    position: relative;
+}
+
+.grouped-gallery-wishlist {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-end: 12px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--zar-border);
+    border-radius: 50%;
+    background: white;
+    color: var(--zar-ink);
+    cursor: pointer;
+}
+
+.grouped-gallery-wishlist:hover {
+    color: var(--zar-gold-dark);
+}
+
+.grouped-gallery-wishlist:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
