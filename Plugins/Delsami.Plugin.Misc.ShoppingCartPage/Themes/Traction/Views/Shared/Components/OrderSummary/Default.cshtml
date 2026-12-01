@@ -205,6 +205,9 @@
                                                         <option selected="@qty.Selected" value="@qty.Value">@qty.Value</option>
                                                         }
                                                     </select>
+                                                    <button type="button" class="remove-btn@(item.Id)" aria-label="@T("ShoppingCart.Remove")" onclick="removeItem(@item.ProductId,@item.Id)">
+                                                        <svg class="cart-quantity-icon cart-quantity-trash" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"></path></svg>
+                                                    </button>
                                                     <div id="dots-spinner@(item.Id)" class="dots-spinner" style="display: none; margin: 15px auto;"></div>
 
                                                     <script asp-location="Footer">
@@ -221,6 +224,7 @@
 
                                                             var postData = {
                                                                 productId: @item.ProductId,
+                                                                itemId: @item.Id,
                                                                 quantity: $(this).val()
                                                             };
 
@@ -303,12 +307,13 @@
                                                     else
                                                     {
                                                     <button type="button" class="increase-quantity@(item.Id)" aria-label="@T("ShoppingCart.Quantity") +">
-                                                        <svg class="zar-icon" aria-hidden="true"><use href="@Url.Content("~/Themes/Traction/Content/storefront/icons.svg#plus")"></use></svg>
+                                                        <svg class="cart-quantity-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"></path></svg>
                                                     </button>
-                                                    <input name="itemquantity@(item.Id)" id="itemquantity@(item.Id)" type="text" value="@(item.Quantity)" class="qty-input" aria-label="@T(" ShoppingCart.Quantity")" />
+                                                    <input name="itemquantity@(item.Id)" id="itemquantity@(item.Id)" type="text" value="@(item.Quantity)" prevVal="@item.Quantity" class="qty-input" aria-label="@T("ShoppingCart.Quantity")" />
                                                     <div id="dots-spinner@(item.Id)" class="dots-spinner" style="display: none;"></div>
-                                                    <button type="button" class="decrease-quantity@(item.Id)" aria-label="@T("ShoppingCart.Quantity") −">
-                                                        <svg class="zar-icon" aria-hidden="true"><use href="@Url.Content("~/Themes/Traction/Content/storefront/icons.svg#minus")"></use></svg>
+                                                    <button type="button" class="decrease-quantity@(item.Id) cart-quantity-decrease" aria-label="کاهش تعداد یا حذف کالا">
+                                                        <svg class="cart-quantity-icon cart-quantity-minus" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path></svg>
+                                                        <svg class="cart-quantity-icon cart-quantity-trash" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"></path></svg>
                                                     </button>
 
                                                     <script asp-location="Footer">
@@ -323,6 +328,7 @@
 
                                                                 var postData = {
                                                                     productId: @item.ProductId,
+                                                                    itemId: @item.Id,
                                                                     quantity: $("#itemquantity@(item.Id)").val()
                                                                 };
 
@@ -410,6 +416,7 @@
 
                                                                 var postData = {
                                                                     productId: @item.ProductId,
+                                                                    itemId: @item.Id,
                                                                     quantity: $("#itemquantity@(item.Id)").val()
                                                                 };
 
@@ -479,6 +486,7 @@
 
                                                                 var postData = {
                                                                     productId: @item.ProductId,
+                                                                    itemId: @item.Id,
                                                                     quantity: $("#itemquantity@(item.Id)").val()
                                                                 };
 
@@ -663,9 +671,7 @@
                                                     }
                                                     }
 
-                                                    <button type="button" class="delsami-cart-remove remove-btn@(item.Id)" aria-label="@T("ShoppingCart.Remove")" onclick="removeItem(@item.ProductId,@item.Id)">
-                                                        <svg class="zar-icon" aria-hidden="true"><use href="@Url.Content("~/Themes/Traction/Content/storefront/icons.svg#trash")"></use></svg>
-                                                    </button>
+
                                                 </div>
                                             </div>
                                         </div>
@@ -766,7 +772,7 @@
                                             else
                                             {
                                             <button type="submit" id="checkout" name="checkout" value="checkout" class="button-1 checkout-button">
-                                                @T("Checkout.Button")
+                                                تأیید و ادامه
                                             </button>
                                             }
                                             }
@@ -911,6 +917,7 @@
 
                 var postData = {
                     productId: productId,
+                    itemId: itemId,
                     quantity: 0
                 };
 
@@ -948,13 +955,10 @@
                             });
 
                         } else {
-                            $("#itemquantity" + itemId).val(Number($("#itemquantity" + itemId).val()) + Number(1));
                             data.Warnings.forEach(function (warning) { alert(warning) });
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
-                        $("#itemquantity" + itemId).val(Number($("#itemquantity" + itemId).val()) + Number(1));
-
                         alert('@T("Delsami.Plugin.Misc.ShoppingCartPage.ErrorOccuredInDecreasing")');
                     },
                     complete: function () {

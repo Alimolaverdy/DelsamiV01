@@ -107,7 +107,12 @@ var Checkout = {
                     }
                     break;
                 case 'payment-info':
-                    this.nextSave = function () { PaymentInfo.save(); };
+                    var hasPaymentFields = $('#checkout-payment-info-load :input')
+                        .not('[type="hidden"], :button, :submit, :reset').length > 0;
+                    $('#opc-payment_info').prop('hidden', !hasPaymentFields);
+                    if (!hasPaymentFields) {
+                        this.nextSave = function () { PaymentInfo.save(); };
+                    }
                     break;
             }
 

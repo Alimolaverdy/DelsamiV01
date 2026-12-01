@@ -84,7 +84,7 @@ namespace Delsami.Plugin.Misc.ShoppingCartPage.Controllers
         }
 
         [HttpPost]
-        public virtual async Task<IActionResult> UpdateQuantity(int productId, int quantity)
+        public virtual async Task<IActionResult> UpdateQuantity(int productId, int quantity, int? itemId = null)
         {
             if (!await _permissionService.AuthorizeAsync(StandardPermissionProvider.EnableShoppingCart))
                 return RedirectToRoute("Homepage");
@@ -92,7 +92,7 @@ namespace Delsami.Plugin.Misc.ShoppingCartPage.Controllers
             var customer = await _workContext.GetCurrentCustomerAsync();
             var store = await _storeContext.GetCurrentStoreAsync();
             var cart = await _shoppingCartService.GetShoppingCartAsync(customer, ShoppingCartType.ShoppingCart, store.Id);
-            var shoppingCartItem = cart.FirstOrDefault(w => w.ProductId == productId);
+            var shoppingCartItem = cart.FirstOrDefault(w => w.ProductId == productId && (!itemId.HasValue || w.Id == itemId.Value));
 
             if (shoppingCartItem == null)
             {
@@ -119,7 +119,7 @@ namespace Delsami.Plugin.Misc.ShoppingCartPage.Controllers
 
 
             cart = await _shoppingCartService.GetShoppingCartAsync(customer, ShoppingCartType.ShoppingCart, store.Id);
-            shoppingCartItem = cart.FirstOrDefault(w => w.ProductId == productId);
+            shoppingCartItem = cart.FirstOrDefault(w => w.Id == itemWithNewQuantity.Item.Id);
 
             decimal subTotal = 0;
             decimal shoppingCartItemSubTotalWithDiscount = 0;
