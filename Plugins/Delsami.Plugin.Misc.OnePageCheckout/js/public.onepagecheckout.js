@@ -88,7 +88,9 @@ var Checkout = {
 
             switch (response.update_section.name) {
                 case 'shipping':
-                    if ($('#co-shipping-form input[name="shipping_address_id"]:checked').length) {
+                    var hasSelectedShippingAddress = $('#co-shipping-form input[name="shipping_address_id"]:checked').length > 0;
+                    $('#opc-billing').toggleClass('d-none', hasSelectedShippingAddress);
+                    if (hasSelectedShippingAddress) {
                         this.nextSave = function () { Shipping.save(); };
                     }
                     break;
