@@ -9,6 +9,14 @@
 @inject IWorkContext workContext
 @inject IViewComponentSelector viewComponentSelector
 
+@if (string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase) &&
+    string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "Index", StringComparison.OrdinalIgnoreCase))
+{
+    @await Html.PartialAsync("~/Themes/Traction/Views/Shared/_HomeFashionProductBox.cshtml", Model,
+        new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData) { ["HasTradeDiscount"] = Model.HasTradeDiscount })
+    return;
+}
+
 @{
     //prepare "Add to cart" AJAX link
     var addtocartlink = "";

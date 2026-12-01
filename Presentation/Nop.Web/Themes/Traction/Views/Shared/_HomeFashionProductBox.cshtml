@@ -1,0 +1,66 @@
+@model ProductOverviewModel
+@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Tax
+@inject Nop.Core.IWorkContext workContext
+@inject Nop.Services.Catalog.IPriceFormatter priceFormatter
+
+@{
+    var productUrl = Url.RouteUrl<Product>(new { Model.SeName });
+    var picture = Model.PictureModels.FirstOrDefault();
+    var price = Model.ProductPrice;
+    var isGrouped = Model.ProductType == ProductType.GroupedProduct;
+    var currentPrice = isGrouped && price.PriceValue is decimal current && !string.IsNullOrWhiteSpace(price.Price)
+        ? await priceFormatter.FormatPriceAsync(current)
+        : price.Price;
+    var hasDiscount = price.PriceValue is > 0 && price.OldPriceValue > price.PriceValue &&
+        !string.IsNullOrWhiteSpace(price.OldPrice) && !string.IsNullOrWhiteSpace(price.Price);
+    var previousPrice = hasDiscount && isGrouped
+        ? await priceFormatter.FormatPriceAsync(price.OldPriceValue.Value)
+        : price.OldPrice;
+    var discount = hasDiscount
+        ? Math.Round(100m * (price.OldPriceValue.Value - price.PriceValue.Value) / price.OldPriceValue.Value)
+        : 0;
+}
+
+<article class="product-item delsami-fashion-card" data-productid="@Model.Id">
+    <a class="delsami-fashion-link" href="@productUrl">
+        <div class="delsami-fashion-photo">
+            @if (!string.IsNullOrWhiteSpace(picture?.ImageUrl))
+            {
+                <img src="@picture.ImageUrl" alt="" loading="lazy" decoding="async" />
+            }
+            @if (discount > 0)
+            {
+                <span class="delsami-fashion-discount">@discount.ToString("0")٪</span>
+            }
+        </div>
+        <div class="delsami-fashion-body">
+            <h3 class="delsami-fashion-title">@Model.Name</h3>
+            @if (!string.IsNullOrWhiteSpace(currentPrice))
+            {
+                @if (ViewData["HasTradeDiscount"] is true)
+                {
+                    <small>@T("Products.TradePrice")</small>
+                }
+                <div class="delsami-fashion-prices">
+                    @if (hasDiscount)
+                    {
+                        <del>@previousPrice</del>
+                    }
+                    <strong>@currentPrice</strong>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(price.BasePricePAngV))
+                {
+                    <small>@price.BasePricePAngV</small>
+                }
+            }
+        </div>
+    </a>
+    @if (price.DisplayTaxShippingInfo)
+    {
+        var includingTax = await workContext.GetTaxDisplayTypeAsync() == TaxDisplayType.IncludingTax;
+        <div class="delsami-fashion-tax">
+            @T(includingTax ? "Products.Price.TaxShipping.InclTax" : "Products.Price.TaxShipping.ExclTax", Url.RouteTopicUrl("shippinginfo"))
+        </div>
+    }
+</article>

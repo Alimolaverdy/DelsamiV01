@@ -785,3 +785,72 @@ body.zar-retail .delsami-configured-logo {
     max-height: 52px;
     object-fit: contain;
 }
+
+.delsami-fashion-link {
+    display: block;
+}
+
+.delsami-fashion-link:focus-visible {
+    outline-offset: -4px;
+}
+
+.delsami-fashion-photo {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--zar-sand);
+    overflow: hidden;
+}
+
+.delsami-fashion-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.delsami-fashion-discount {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-start: 10px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #663b24;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.delsami-fashion-body {
+    display: grid;
+    gap: 10px;
+    padding: clamp(12px, 1.4vw, 18px);
+}
+
+.delsami-fashion-title {
+    margin: 0;
+    color: var(--zar-ink);
+    font-size: clamp(13px, 1.2vw, 16px);
+    font-weight: 600;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.delsami-fashion-prices {
+    display: grid;
+    gap: 4px;
+    padding-block-start: 10px;
+    border-block-start: 1px solid var(--zar-border);
+    color: var(--zar-ink);
+    font-size: clamp(14px, 1.35vw, 18px);
+}
+
+.delsami-fashion-prices del,
+.delsami-fashion-tax {
+    color: var(--zar-muted);
+    font-size: 12px;
+}
+
+.delsami-fashion-tax {
+    padding: 0 14px 12px;
+}
