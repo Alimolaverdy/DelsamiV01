@@ -829,6 +829,7 @@ body.zar-retail .delsami-configured-logo {
 
 .delsami-fashion-title {
     margin: 0;
+    text-align: center;
     color: var(--zar-ink);
     font-size: clamp(13px, 1.2vw, 16px);
     font-weight: 600;
@@ -839,6 +840,7 @@ body.zar-retail .delsami-configured-logo {
 .delsami-fashion-prices {
     display: flex;
     align-items: baseline;
+    justify-content: center;
     gap: clamp(5px, 1vw, 12px);
     white-space: nowrap;
     padding-block-start: 10px;
