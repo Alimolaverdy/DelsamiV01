@@ -1,0 +1,79 @@
+@model CatalogProductsModel
+
+@{
+    var rtl = await Html.ShouldUseRtlThemeAsync();
+    var options = Model.AvailableSortOptions.Where(option => option.Value != "5" && option.Value != "6").ToList();
+    // Keep an active sorting option visible even if it is normally omitted from this toolbar.
+    if (!options.Any(option => option.Selected))
+        options.AddRange(Model.AvailableSortOptions.Where(option => option.Selected));
+
+    if (rtl)
+    {
+        foreach (var option in options)
+        {
+            option.Text = option.Value switch
+            {
+                "0" => "پیش‌فرض",
+                "10" => "ارزان‌ترین",
+                "11" => "گران‌ترین",
+                "15" => "جدیدترین",
+                _ => option.Text
+            };
+        }
+    }
+}
+
+<div id="product-orderBy-container" class="delsami-category-sort">
+    <label id="delsami-category-sort-label" for="products-orderby">@(rtl ? "مرتب‌سازی" : T("Catalog.OrderBy").Text)</label>
+    @Html.DropDownList("products-orderby", options, new { @class = "products-orderby" })
+    <div class="delsami-sort-buttons" role="group" aria-labelledby="delsami-category-sort-label" hidden></div>
+</div>
+
+<script asp-location="Footer">
+    $(function () {
+        const sort = document.getElementById('products-orderby');
+        const buttons = document.querySelector('.delsami-sort-buttons');
+        if (!sort || !buttons || !sort.options.length) return;
+        const $sort = $(sort);
+        const captions = new Map(Array.from(sort.options, option => [option.value, option.text]));
+
+        function renderButtons() {
+            const values = Array.from(sort.options).filter(option => !option.disabled && (captions.has(option.value) || option.selected));
+            const existing = Array.from(buttons.children);
+            if (existing.length !== values.length || existing.some((button, index) => button.value !== values[index].value)) {
+                buttons.replaceChildren(...values.map(function (option) {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.value = option.value;
+                    button.textContent = captions.get(option.value) ?? option.text;
+                    return button;
+                }));
+            }
+            Array.from(buttons.children).forEach(function (button) {
+                button.setAttribute('aria-pressed', String(button.value === sort.value));
+            });
+        }
+
+        buttons.addEventListener('click', function (event) {
+            const button = event.target.closest('button');
+            if (!button || sort.value === button.value) return;
+            sort.value = button.value;
+            renderButtons();
+            $sort.trigger('change');
+        });
+
+        $sort.on('change', function () {
+            renderButtons();
+            if (!$sort.hasClass('sortOptionsDropDown')) CatalogProducts.getProducts();
+        });
+        $(document).on('ajaxFiltersSortOptionsChanged', renderButtons);
+        new MutationObserver(renderButtons).observe(sort, { childList: true });
+        $(CatalogProducts).on('before', function (event) {
+            event.payload.urlBuilder.addParameter('orderby', sort.value);
+        });
+
+        renderButtons();
+        buttons.hidden = false;
+        sort.classList.add('delsami-sort-select-enhanced');
+    });
+</script>

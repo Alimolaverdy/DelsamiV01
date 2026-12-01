@@ -45,7 +45,11 @@
         </a>
     </div>
 
-    @if (Model.AllowProductSorting)
+    @if (Model.AllowProductSorting && ViewData["UseCategorySortButtons"] is true)
+    {
+        @await Html.PartialAsync("_CategorySortOptions", Model)
+    }
+    else if (Model.AllowProductSorting)
     {
 
         <div id="product-orderBy-container">

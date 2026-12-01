@@ -9,8 +9,21 @@
 @inject IWorkContext workContext
 @inject IViewComponentSelector viewComponentSelector
 
-@if (string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase) &&
-    string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "Index", StringComparison.OrdinalIgnoreCase))
+@{
+    var route = ViewContext.RouteData.Values;
+    var controller = route["controller"]?.ToString();
+    var action = route["action"]?.ToString();
+    var isHomepage = string.Equals(controller, "Home", StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(action, "Index", StringComparison.OrdinalIgnoreCase);
+    var isCategoryListing = (string.Equals(controller, "Catalog", StringComparison.OrdinalIgnoreCase) &&
+        (string.Equals(action, "Category", StringComparison.OrdinalIgnoreCase) ||
+         string.Equals(action, "GetCategoryProducts", StringComparison.OrdinalIgnoreCase))) ||
+        (string.Equals(controller, "Catalog7Spikes", StringComparison.OrdinalIgnoreCase) &&
+         string.Equals(action, "GetFilteredProducts", StringComparison.OrdinalIgnoreCase) &&
+         int.TryParse(route["categoryid"]?.ToString(), out var categoryId) && categoryId > 0);
+}
+
+@if (isHomepage || isCategoryListing)
 {
     @await Html.PartialAsync("~/Themes/Traction/Views/Shared/_HomeFashionProductBox.cshtml", Model,
         new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData) { ["HasTradeDiscount"] = Model.HasTradeDiscount })

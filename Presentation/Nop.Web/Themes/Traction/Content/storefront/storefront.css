@@ -1010,3 +1010,69 @@ body.zar-retail .delsami-search-box .search-box-select {
 
     .delsami-search-suggestions { width: 100%; }
 }
+
+body.zar-retail .delsami-category-page .product-item.delsami-fashion-card {
+    height: 100%;
+    border: 1px solid var(--zar-border);
+    border-radius: 16px;
+    background: white;
+    overflow: hidden;
+}
+
+body.zar-retail .delsami-category-page .product-selectors {
+    margin-block-end: 22px;
+    padding: 12px 14px;
+    border: 1px solid var(--zar-border);
+    border-radius: 12px;
+    background: white;
+}
+
+.delsami-category-sort {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+}
+
+.delsami-category-sort > label {
+    margin: 0;
+    color: var(--zar-ink);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+body.zar-retail .delsami-category-sort .delsami-sort-select-enhanced {
+    display: none;
+}
+
+.delsami-sort-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+body.zar-retail .delsami-sort-buttons button {
+    min-height: 36px;
+    padding: 4px 12px;
+    border: 1px solid var(--zar-border);
+    border-radius: 8px;
+    background: var(--zar-cream);
+    color: var(--zar-ink);
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+body.zar-retail .delsami-sort-buttons button:hover {
+    border-color: var(--zar-gold);
+}
+
+body.zar-retail .delsami-sort-buttons button[aria-pressed="true"] {
+    border-color: var(--zar-ink);
+    background: var(--zar-ink);
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .delsami-sort-buttons { flex-basis: 100%; }
+}
