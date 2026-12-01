@@ -55,11 +55,6 @@ body.zar-retail .zar-navigation :is(.sublist,.dropdown){background:var(--zar-cre
 body.zar-retail .zar-navigation .sublist{display:none;min-width:210px}
 body.zar-retail .zar-navigation li:hover>.sublist,body.zar-retail .zar-navigation li:focus-within>.sublist{display:block}
 body.zar-retail .zar-navigation :is(.menu-title,.close-menu,.mega-menu-responsive,.mobile-menu){display:none!important}
-body.zar-retail .zar-search-panel{padding:22px 0;background:var(--zar-blue-light);border-bottom:1px solid var(--zar-border)}
-body.zar-retail .zar-search-panel .search-box{position:relative!important;display:block!important;transform:none!important;float:none;max-width:760px;margin:auto;z-index:120}
-body.zar-retail .zar-search-panel .search-box form{display:flex;align-items:center;width:100%;height:auto;gap:8px;background:transparent}
-body.zar-retail .zar-search-panel .search-box input[type=text]{width:100%;height:48px;border:1px solid var(--zar-border);border-radius:6px;background:white;padding:0 16px}
-body.zar-retail .zar-search-panel .search-box-button{position:static!important;flex-shrink:0;min-width:80px;height:48px;background:var(--zar-ink);color:var(--zar-cream);text-indent:0;border-radius:6px}
 /* Home: live slider and product modules stay owned by SevenSpikes. */
 body.zar-retail .zar-kicker{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--zar-gold-dark)}
 body.zar-retail .zar-button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:18px;background:var(--zar-ink);color:#fff;padding:12px 25px;border:1px solid var(--zar-ink);border-radius:5px;font-weight:600;font-size:13px;transition:background .2s,transform .2s}
@@ -329,7 +324,7 @@ body.zar-retail .responsive-nav-wrapper,
 body.zar-retail .header-cart-mobile,
 body.zar-retail .header-logout-mobile,
 body.zar-retail .header-links:not(.zar-header-row > .header-links),
-body.zar-retail .zar-header-tools > :not(.zar-icon-button){
+body.zar-retail .zar-header-tools > :not(.zar-icon-button, .delsami-header-search){
  display:none!important;
 }
 
@@ -862,4 +857,156 @@ body.zar-retail .delsami-fashion-prices del {
 
 .delsami-fashion-tax {
     padding: 0 14px 12px;
+}
+
+body.zar-retail .delsami-header-search {
+    position: relative;
+    flex: 1 1 320px;
+    min-width: 0;
+    max-width: 420px;
+}
+
+.delsami-search-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgb(37 48 58 / 28%);
+}
+
+body.zar-retail .delsami-search-box.store-search-box {
+    position: relative !important;
+    top: auto;
+    inset-inline: auto;
+    z-index: 1;
+    display: block !important;
+    float: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    transform: none !important;
+    background: transparent;
+}
+
+body.zar-retail .delsami-search-box form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    min-height: 46px;
+    margin: 0;
+    padding: 0 6px;
+    gap: 5px;
+    border: 1px solid var(--zar-border);
+    border-radius: 12px;
+    background: var(--zar-sand);
+    box-shadow: none;
+}
+
+body.zar-retail .delsami-search-box form::after { display: none; }
+
+body.zar-retail .delsami-search-open .delsami-search-box form {
+    border-color: var(--zar-gold);
+    background: white;
+}
+
+body.zar-retail .delsami-search-box :is(#small-searchterms, .k-autocomplete) {
+    position: static;
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: var(--zar-ink);
+    box-shadow: none;
+    text-align: start;
+    font: inherit;
+    font-size: 13px;
+}
+
+body.zar-retail .delsami-search-box .k-autocomplete { padding: 0; }
+
+body.zar-retail .delsami-search-box .search-box-button {
+    position: static !important;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 62px;
+    height: 34px;
+    margin: 0;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: var(--zar-ink);
+    color: white;
+    text-indent: 0;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+body.zar-retail .delsami-search-box .search-box-select {
+    flex: 0 1 26%;
+    min-width: 0;
+    max-width: 26%;
+}
+
+.delsami-search-suggestions {
+    position: absolute;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-start: 0;
+    width: max(100%, min(440px, calc(100vw - 32px)));
+    padding: 18px;
+    border: 1px solid var(--zar-border);
+    border-radius: 14px;
+    background: var(--zar-cream);
+    box-shadow: 0 14px 40px rgb(37 48 58 / 18%);
+    text-align: start;
+}
+
+.delsami-search-suggestions h2 {
+    margin: 0 0 12px;
+    color: var(--zar-ink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.delsami-search-suggestions ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.delsami-search-suggestions a {
+    display: block;
+    padding: 6px 12px;
+    border: 1px solid var(--zar-border);
+    border-radius: 18px;
+    background: white;
+    font-size: 13px;
+}
+
+.delsami-search-suggestions a:hover {
+    color: var(--zar-gold-dark);
+    border-color: var(--zar-gold);
+}
+
+@media (max-width: 700px) {
+    body.zar-retail .zar-header-row.header-links-wrapper {
+        grid-template-columns: 1fr auto 1fr;
+        padding-block: 10px;
+        row-gap: 8px;
+    }
+
+    body.zar-retail .zar-header-tools { display: contents; }
+
+    body.zar-retail .delsami-header-search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        max-width: none;
+    }
+
+    .delsami-search-suggestions { width: 100%; }
 }

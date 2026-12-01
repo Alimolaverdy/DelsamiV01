@@ -4,38 +4,56 @@
     function init() {
         if (!document.body.classList.contains('zar-retail')) return;
         var menuButton = document.querySelector('.zar-menu-toggle');
-        var searchButton = document.querySelector('.zar-search-toggle');
         var menu = document.getElementById('zar-navigation');
-        var search = document.getElementById('zar-search-panel');
         function toggleMenu(open) {
             if (!menu || !menuButton) return;
             menu.classList.toggle('zar-nav-open', open);
             menuButton.setAttribute('aria-expanded', String(open));
         }
+
+        var search = document.querySelector('.delsami-header-search');
+        var input = search?.querySelector('#small-searchterms');
+        var backdrop = search?.querySelector('.delsami-search-backdrop');
+        var suggestions = search?.querySelector('.delsami-search-suggestions');
         function toggleSearch(open) {
-            if (!search || !searchButton) return;
-            search.hidden = !open;
-            searchButton.setAttribute('aria-expanded', String(open));
-            if (open) {
-                var input = search.querySelector('input[type="text"], input[type="search"]');
-                if (input) input.focus();
-            }
+            if (!input || !backdrop) return;
+            search.classList.toggle('delsami-search-open', open);
+            backdrop.hidden = !open;
+            if (suggestions) suggestions.hidden = !open || input.value.trim().length > 0;
+            if (open) toggleMenu(false);
         }
+
+        if (input) {
+            input.addEventListener('focus', function () { toggleSearch(true); });
+            input.addEventListener('click', function () { toggleSearch(true); });
+            input.addEventListener('input', function () { toggleSearch(true); });
+            backdrop?.addEventListener('click', function () {
+                input.blur();
+                toggleSearch(false);
+            });
+            search.addEventListener('focusout', function (event) {
+                if (event.relatedTarget && !search.contains(event.relatedTarget)) toggleSearch(false);
+            });
+            document.addEventListener('pointerdown', function (event) {
+                // Instant Search may append its result popup to the body.
+                if (!search.contains(event.target) &&
+                    !event.target.closest?.('.k-animation-container, .instantSearch, .ui-autocomplete')) {
+                    toggleSearch(false);
+                }
+            });
+        }
+
         if (menuButton) menuButton.addEventListener('click', function () {
             var open = menuButton.getAttribute('aria-expanded') !== 'true';
             toggleMenu(open);
             if (open) toggleSearch(false);
         });
-        if (searchButton) searchButton.addEventListener('click', function () {
-            var open = searchButton.getAttribute('aria-expanded') !== 'true';
-            toggleSearch(open);
-            if (open) toggleMenu(false);
-        });
+
         document.addEventListener('keydown', function (event) {
             if (event.key !== 'Escape') return;
-            if (searchButton && searchButton.getAttribute('aria-expanded') === 'true') {
+            if (search?.classList.contains('delsami-search-open')) {
+                input.focus();
                 toggleSearch(false);
-                searchButton.focus();
             } else if (menuButton && menuButton.getAttribute('aria-expanded') === 'true') {
                 toggleMenu(false);
                 menuButton.focus();
