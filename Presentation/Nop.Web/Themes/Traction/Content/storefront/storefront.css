@@ -837,8 +837,10 @@ body.zar-retail .delsami-configured-logo {
 }
 
 .delsami-fashion-prices {
-    display: grid;
-    gap: 4px;
+    display: flex;
+    align-items: baseline;
+    gap: clamp(5px, 1vw, 12px);
+    white-space: nowrap;
     padding-block-start: 10px;
     border-block-start: 1px solid var(--zar-border);
     color: var(--zar-ink);
@@ -849,6 +851,11 @@ body.zar-retail .delsami-configured-logo {
 .delsami-fashion-tax {
     color: var(--zar-muted);
     font-size: 12px;
+}
+
+body.zar-retail .delsami-fashion-prices del {
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
 }
 
 .delsami-fashion-tax {

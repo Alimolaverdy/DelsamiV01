@@ -14,9 +14,9 @@
         : price.Price;
     var hasDiscount = price.PriceValue is > 0 && price.OldPriceValue > price.PriceValue &&
         !string.IsNullOrWhiteSpace(price.OldPrice) && !string.IsNullOrWhiteSpace(price.Price);
-    var previousPrice = hasDiscount && isGrouped
-        ? await priceFormatter.FormatPriceAsync(price.OldPriceValue.Value)
-        : price.OldPrice;
+    var previousPrice = hasDiscount
+        ? price.OldPriceValue.Value.ToString("#,0.##", System.Globalization.CultureInfo.CurrentCulture)
+        : string.Empty;
     var discount = hasDiscount
         ? Math.Round(100m * (price.OldPriceValue.Value - price.PriceValue.Value) / price.OldPriceValue.Value)
         : 0;
