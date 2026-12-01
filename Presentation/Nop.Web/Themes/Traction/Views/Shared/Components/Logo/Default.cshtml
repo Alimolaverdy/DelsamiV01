@@ -1,10 +1,17 @@
 ﻿@model LogoModel
+@inject Nop.Core.Domain.StoreInformationSettings storeInformation
 @{
     var themeLogo = await Component.InvokeAsync("Widget", new { widgetZone = "traction_theme_logo" });
 }
 @if (!String.IsNullOrWhiteSpace(await themeLogo.RenderHtmlContentAsync()))
 {
-    <a href="@Url.RouteUrl("Homepage")" class="logo">@themeLogo</a>
+    <a href="@Url.RouteUrl("Homepage")" class="logo zar-logo">@themeLogo</a>
+}
+else if (storeInformation.LogoPictureId > 0)
+{
+    <a href="@Url.RouteUrl("Homepage")" class="logo zar-logo">
+        <img class="delsami-configured-logo" src="@Model.LogoPath" alt="@Model.StoreName" />
+    </a>
 }
 else
 {

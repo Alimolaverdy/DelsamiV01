@@ -7,22 +7,22 @@
 }
 @{
     var homePage = String.Empty;
-    var additionalClass = String.Empty;
+    var hasSlides = false;
     var homePageMainSliderHtml = String.Empty;
 
-    var controllerName = Url.ActionContext.RouteData.Values["controller"].ToString();
+    var controllerName = ViewContext.RouteData.Values["controller"]?.ToString();
+    var actionName = ViewContext.RouteData.Values["action"]?.ToString();
 
-    var isHomePage = controllerName.Equals("home", StringComparison.InvariantCultureIgnoreCase);
+    var isHomePage = string.Equals(controllerName, "Home", StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(actionName, "Index", StringComparison.OrdinalIgnoreCase);
     if (isHomePage)
     {
         homePage = "home";
         var homePageMainSliderResult = await Component.InvokeAsync("Widget", new { widgetZone = "home_page_main_slider" });
         homePageMainSliderHtml = await homePageMainSliderResult.RenderHtmlContentAsync();
 
-        if (!String.IsNullOrEmpty(homePageMainSliderHtml))
-        {
-            additionalClass = "home-slider";
-        }
+        // The plugin can emit stylesheet tags even when it has no slides.
+        hasSlides = homePageMainSliderHtml.Contains("anywhere-slick-slider", StringComparison.Ordinal);
     }
 }
 
@@ -39,7 +39,7 @@
 
 <!-- End Matomo -->
 <!-- End Matomo Code -->
-<div class="master-wrapper-page zar-storefront @homePage @additionalClass">
+<div class="master-wrapper-page zar-storefront @homePage">
     @*     <div class="nowruz-banner">
     <img class="desktop" src="~/images/2-desktop-(before-nowruz).gif" />
     <img class="mobile" src="~/images/2-Desktop-Before-Nowruz-mobile.gif" />
@@ -75,24 +75,17 @@
     </div>
     @if (isHomePage)
     {
-        <section class="zar-hero" aria-labelledby="zar-hero-title">
-            <div class="zar-hero-media">
-                @if (!String.IsNullOrWhiteSpace(homePageMainSliderHtml))
-                {
-                    @Html.Raw(homePageMainSliderHtml)
-                }
-                else
-                {
-                    <img src="@Url.Content("~/Themes/Traction/Content/zariran/zar-iran-hero.png")" alt="زیورآلات ظریف زر ایران در فضای کرم و آبی" fetchpriority="high" width="1672" height="940" />
-                }
-            </div>
-            <div class="zar-hero-copy">
-                <span class="zar-kicker">کالکشن زر ایران</span>
-                <h1 id="zar-hero-title">ظرافتی که<br /><em>از تو می‌گوید</em></h1>
-                <p>طلاهای ظریف با طراحی آرام و امروزی؛ برای همراهی هر روز و ماندگاری در خاطره‌ها.</p>
-                <div class="zar-hero-actions"><a href="@Url.RouteUrl("ProductSearch")" class="zar-button">مشاهده محصولات <span aria-hidden="true">←</span></a><a href="#zar-collections" class="zar-text-link">کشف کالکشن‌ها</a></div>
-            </div>
-        </section>
+        <div class="delsami-home-banner">
+            @if (hasSlides)
+            {
+                @Html.Raw(homePageMainSliderHtml)
+            }
+            else
+            {
+                <img src="~/Themes/Traction/Content/storefront/home-fallback.webp" asp-append-version="true"
+                     alt="کت، کیف و کفش" fetchpriority="high" width="1672" height="940" />
+            }
+        </div>
     }
     <div class="master-wrapper-content">
         <script asp-location="Footer">

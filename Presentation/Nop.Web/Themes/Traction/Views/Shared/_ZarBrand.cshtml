@@ -1,4 +1,9 @@
-﻿<a href="@Url.RouteUrl("Homepage")" class="logo zar-logo" aria-label="زر ایران، صفحه اصلی">
-    <span class="zar-logo__arch" aria-hidden="true"><svg class="zar-icon"><use href="@Url.Content("~/Themes/Traction/Content/zariran/icons.svg#sprout")"></use></svg></span>
-    <span class="zar-logo__type"><strong>زر ایران</strong><small>ZAR IRAN · GOLD GALLERY</small></span>
+﻿@inject Nop.Core.IStoreContext storeContext
+@inject Nop.Services.Localization.ILocalizationService localizationService
+@{
+    var store = await storeContext.GetCurrentStoreAsync();
+    var storeName = await localizationService.GetLocalizedAsync(store, x => x.Name);
+}
+<a href="@Url.RouteUrl("Homepage")" class="logo zar-logo">
+    <span class="zar-logo__type"><strong>@storeName</strong></span>
 </a>

@@ -43,7 +43,7 @@
         });
         // Leave nop's localized link text in the accessibility tree and retain all AJAX IDs.
         var icons = { 'ico-account': 'user', 'ico-login': 'user', 'ico-wishlist': 'heart', 'ico-cart': 'bag' };
-        var skinScript = document.querySelector('script[src*="zariran/storefront.js"]');
+        var skinScript = document.querySelector('script[src*="storefront/storefront.js"]');
         var iconBase = skinScript ? new URL('icons.svg', skinScript.src).href : '';
         Object.keys(icons).forEach(function (className) {
             document.querySelectorAll('.zar-header .header-links .' + className).forEach(function (link) {

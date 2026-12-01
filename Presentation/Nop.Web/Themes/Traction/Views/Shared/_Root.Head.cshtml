@@ -149,14 +149,14 @@
 
 
     <!-- End Matomo Code -->
-<link rel="stylesheet" href="~/Themes/Traction/Content/zariran/storefront.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/Themes/Traction/Content/storefront/storefront.css" asp-append-version="true" />
 </head>
 <body class="zar-retail">
     <nop-antiforgery-token />
     @RenderBody()
     @NopHtml.GenerateScripts(ResourceLocation.Footer)
     @NopHtml.GenerateInlineScripts(ResourceLocation.Footer)
-    <script src="~/Themes/Traction/Content/zariran/storefront.js" asp-location="None"></script>
+    <script src="~/Themes/Traction/Content/storefront/storefront.js" asp-location="None"></script>
     @Html.Raw(commonSettings.FooterCustomHtml)
     <!--
     <div>
