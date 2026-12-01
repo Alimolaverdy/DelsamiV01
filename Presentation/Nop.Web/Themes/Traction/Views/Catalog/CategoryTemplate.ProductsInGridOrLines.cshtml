@@ -7,7 +7,7 @@
 @inject Nop.Core.IWebHelper webHelper
 @inject SeoSettings seoSettings
 @inject CommonSettings commonSettings
-@inject IViewComponentSelector viewComponentSelector
+@inject CatalogSettings catalogSettings
 
 @{
     Layout = "_ColumnsTwo";
@@ -34,7 +34,7 @@
     @await Html.PartialAsync("_CatalogFilters", Model.CatalogProductsModel)
 }
 
-<div class="page category-page np-container">
+<div class="page category-page delsami-category-page">
     @if (Model.DisplayCategoryBreadcrumb)
     {
         <div class="breadcrumb">
@@ -83,43 +83,23 @@
         @*subcategories*@
         @if (Model.SubCategories.Count > 0)
         {
-            <div class="category-grid sub-category-grid">
-                <div class="item-grid">
-                    @foreach (var item in Model.SubCategories)
+            <nav class="delsami-category-children" aria-labelledby="delsami-category-children-title">
+                <h2 id="delsami-category-children-title">@T("Categories")</h2>
+                <ul>
+                    @foreach (var child in Model.SubCategories)
                     {
-                        <div class="item-box">
-                            <div class="sub-category-item">
-                                <h2 class="title">
-                                    <a href="@(Url.RouteUrl<Category>(new { SeName = item.SeName }))" title="@item.PictureModel.Title">
-                                        @item.Name
-                                    </a>
-                                </h2>
-                                <div class="picture">
-                                    <a href="@(Url.RouteUrl<Category>(new { SeName = item.SeName }))" title="@item.PictureModel.Title">
-                                        @if (viewComponentSelector.SelectComponent("LazyLoadImage") != null)
-                                        {
-                                            @await Component.InvokeAsync("LazyLoadImage", new (string Key, string Value)[]
-                                                     {
-                                ("src", item.PictureModel.ImageUrl),
-                                ("alt", item.PictureModel.AlternateText),
-                                ("title", item.PictureModel.Title)
-                                                     })
-                                        }
-                                        else
-                                        {
-                                            <img alt="@item.PictureModel.AlternateText" src="@item.PictureModel.ImageUrl" title="@item.PictureModel.Title" />
-                                        }
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+                        <li>
+                            <a href="@(Url.RouteUrl<Category>(new { child.SeName }))">
+                                @child.Name <span class="delsami-category-chevron" aria-hidden="true"></span>
+                            </a>
+                        </li>
                     }
-                </div>
-            </div>
+                </ul>
+            </nav>
         }
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CategoryDetailsBeforeFeaturedProducts, additionalData = Model })
         @*featured products*@
-        @if (Model.FeaturedProducts.Count > 0)
+        @if (!catalogSettings.IncludeFeaturedProductsInNormalLists && Model.FeaturedProducts.Count > 0)
         {
             <div class="product-grid featured-product-grid">
                 <div class="title">
@@ -136,14 +116,17 @@
             </div>
         }
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CategoryDetailsAfterFeaturedProducts, additionalData = Model })
-        @await Html.PartialAsync("_CatalogSelectors", Model.CatalogProductsModel)
-        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CategoryDetailsBeforeProductList, additionalData = Model })
-        @{
-            var catalogProductsViewData = new ViewDataDictionary(ViewData);
-            catalogProductsViewData["fetchUrl"] = Html.Raw(Url.Action("GetCategoryProducts", "Catalog", new { categoryId = Model.Id }));
-        }
+        <section class="delsami-category-products" aria-labelledby="delsami-category-products-title">
+            <h2 id="delsami-category-products-title">@(await Html.ShouldUseRtlThemeAsync() ? "محصولات" : "Products")</h2>
+            @await Html.PartialAsync("_CatalogSelectors", Model.CatalogProductsModel)
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CategoryDetailsBeforeProductList, additionalData = Model })
+            @{
+                var catalogProductsViewData = new ViewDataDictionary(ViewData);
+                catalogProductsViewData["fetchUrl"] = Html.Raw(Url.Action("GetCategoryProducts", "Catalog", new { categoryId = Model.Id }));
+            }
 
-        @await Html.PartialAsync("_CatalogProducts", Model.CatalogProductsModel, catalogProductsViewData)
+            @await Html.PartialAsync("_CatalogProducts", Model.CatalogProductsModel, catalogProductsViewData)
+        </section>
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CategoryDetailsBottom, additionalData = Model })
 
         @if (!string.IsNullOrWhiteSpace(Model.Description))

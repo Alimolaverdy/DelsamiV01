@@ -1010,3 +1010,126 @@ body.zar-retail .delsami-search-box .search-box-select {
 
     .delsami-search-suggestions { width: 100%; }
 }
+
+body.zar-retail .delsami-category-page {
+    padding-block: 0 clamp(32px, 5vw, 72px);
+}
+
+body.zar-retail .delsami-category-page .page-title {
+    margin: 0 0 20px;
+    padding-block-end: 14px;
+    border-block-end: 1px solid var(--zar-border);
+}
+
+.delsami-category-children {
+    margin-block-end: 26px;
+    padding: clamp(14px, 2vw, 22px);
+    border: 1px solid var(--zar-border);
+    border-radius: 14px;
+    background: var(--zar-sand);
+    text-align: start;
+}
+
+.delsami-category-children h2,
+.delsami-category-products > h2 {
+    margin: 0 0 14px;
+    color: var(--zar-ink);
+    font-size: clamp(17px, 2vw, 23px);
+    font-weight: 650;
+    text-align: start;
+}
+
+.delsami-category-children ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.delsami-category-children a {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 42px;
+    padding: 7px 14px;
+    border: 1px solid var(--zar-border);
+    border-radius: 8px;
+    background: white;
+    font-weight: 500;
+}
+
+.delsami-category-children a:hover {
+    border-color: var(--zar-gold);
+    color: var(--zar-gold-dark);
+}
+
+.delsami-category-chevron {
+    width: 7px;
+    height: 7px;
+    border-block-start: 1.5px solid currentColor;
+    border-inline-end: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.delsami-category-chevron:dir(rtl) { transform: rotate(-45deg); }
+
+body.zar-retail .delsami-category-page .product-grid:not(.nop-jcarousel) .item-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr));
+    gap: clamp(10px, 1.7vw, 22px);
+}
+
+body.zar-retail .delsami-category-products .item-box .product-item {
+    height: 100%;
+    padding: 0;
+    border: 1px solid var(--zar-border);
+    border-radius: 14px;
+    background: white;
+}
+
+body.zar-retail .delsami-category-products .product-item > .picture {
+    aspect-ratio: 4 / 5;
+    border-radius: 13px 13px 0 0;
+}
+
+body.zar-retail .delsami-category-products .product-item .details {
+    padding: 12px;
+}
+
+body.zar-retail .delsami-category-products .pager {
+    margin-block: 28px 8px;
+}
+
+body.zar-retail .delsami-category-products .pager ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+body.zar-retail .delsami-category-products .pager li { margin: 0; }
+
+body.zar-retail .delsami-category-products .pager li > :is(a, span) {
+    display: inline-grid;
+    place-items: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 8px;
+    border: 1px solid var(--zar-border);
+    border-radius: 8px;
+    background: white;
+    color: var(--zar-ink);
+}
+
+body.zar-retail .delsami-category-products .pager li.current-page span {
+    background: var(--zar-ink);
+    color: white;
+    border-color: var(--zar-ink);
+}
+
+@media (max-width: 600px) {
+    body.zar-retail .delsami-category-page .product-grid:not(.nop-jcarousel) .item-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
