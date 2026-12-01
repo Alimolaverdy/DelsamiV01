@@ -87,7 +87,6 @@
                                 </div>
                             </form>
                             <script asp-location="Footer">
-                                ``
                                 Billing.init('#co-billing-form', '@(storeLocation)DelsamiCheckout/OpcSaveBilling/',
                                 @(Model.DisableBillingAddressCheckoutStep.ToString().ToLowerInvariant()),
                                 @((await _customerService.IsGuestAsync(await workContext.GetCurrentCustomerAsync())).ToString().ToLowerInvariant()));
@@ -301,7 +300,9 @@
                         <p class="back-link d-none">
                             <a href="@Url.RouteUrl("ShoppingCart")"><small>&laquo; </small>@T("Common.Back")</a>
                         </p>
-                        <button type="button" class="button-1 confirm-order-next-step-button">@T("Checkout.ConfirmButton")</button>
+                        <button type="button" class="button-1 next-step-button continue-to-shpping-methods" style="display:none">@T("Checkout.ContinueToShppingMethods")</button>
+                        <button type="button" class="button-1 next-step-button continue-to-payment-methods" style="display:none">@T("Checkout.ContinueToPaymentMethods")</button>
+                        <button type="button" class="button-1 confirm-order-next-step-button" style="display:none">@T("Checkout.ConfirmButton")</button>
                         <span class="please-wait" id="confirm-order-please-wait" style="display: none;">@T("Checkout.SubmittingOrder")</span>
                     </div>
                 </div>
@@ -366,6 +367,7 @@
                     //     });
                     // }
 
+                    if (Checkout.loadWaiting || !$('#opc-confirm_order').hasClass('allow')) return;
                     ConfirmOrder.save();
 
                     // $.ajax({

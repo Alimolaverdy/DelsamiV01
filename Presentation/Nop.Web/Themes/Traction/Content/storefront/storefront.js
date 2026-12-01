@@ -76,15 +76,6 @@
                 link.appendChild(svg);
             });
         });
-        // This checkout presents address, shipping and payment together. Keep its
-        // existing confirm handler; hide only the obsolete intermediate shortcuts.
-        var checkoutActions = document.querySelector('.order-info-confirm #confirm-order-buttons-container');
-        if (checkoutActions) {
-            checkoutActions.querySelectorAll('.confirm-order-next-step-button').forEach(function (button) {
-                button.hidden = false;
-                button.style.removeProperty('display');
-            });
-        }
         // Plugin partials can be returned by AJAX from an older deployed copy.
         // Repair presentation there too, without changing values or save handlers.
         function repairCheckoutPresentation() {

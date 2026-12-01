@@ -300,7 +300,7 @@ jQuery(document).ready(function () {
     //Stepping Checkout
     jQuery(function () {
 
-        if (document.body.classList.contains('zar-retail')) return;
+        if (!jQuery('.checkout-page .order-info-confirm .continue-to-shpping-methods').length) return;
 
         // کنترل دستی جلوگیری از اجرای popstate برای pushState
         let manualStateChange = false;
@@ -310,8 +310,8 @@ jQuery(document).ready(function () {
             billing: {
                 hash: '#opc-billing',
                 show: function () {
-                    jQuery('ol#checkout-steps > li#opc-shipping').show();
-                    jQuery('ol#checkout-steps > li:not(#opc-shipping)').hide();
+                    const addressStep = jQuery('#opc-shipping.allow').length ? '#opc-shipping' : '#opc-billing';
+                    jQuery('ol#checkout-steps > li').hide().filter(addressStep).show();
 
                     jQuery('.confirm-order-next-step-button').hide();
                     jQuery('.fake-checkout-button').hide();
@@ -341,8 +341,8 @@ jQuery(document).ready(function () {
             paymentMethod: {
                 hash: '#choose-payment-method',
                 show: function () {
-                    jQuery('ol#checkout-steps > li:not(#opc-payment_method)').hide();
-                    jQuery('ol#checkout-steps li#opc-payment_method').show();
+                    jQuery('ol#checkout-steps > li').hide();
+                    jQuery('#opc-payment_method.allow, #opc-payment_info.allow').show();
 
                     jQuery('.continue-to-payment-methods').hide();
                     jQuery('.confirm-order-next-step-button').show();
@@ -403,15 +403,30 @@ jQuery(document).ready(function () {
         // ----------------------------
         // کلیک‌ها
         // ----------------------------
+        jQuery(document).on('onepagecheckout_step_ready', function (event, section) {
+            if (section.is('#opc-shipping') && location.hash === steps.billing.hash) {
+                steps.billing.show();
+            } else if (section.is('#opc-payment_method, #opc-payment_info, #opc-confirm_order') &&
+                       location.hash === steps.paymentMethod.hash) {
+                steps.paymentMethod.show();
+            }
+        });
+
         jQuery('.continue-to-shpping-methods').click(function () {
-            goToStep('shippingMethod');
+            if (Checkout.loadWaiting) return;
+            if (jQuery('#opc-shipping_method.allow').length) {
+                goToStep('shippingMethod');
+            } else if (jQuery('#opc-payment_method.allow, #opc-payment_info.allow, #opc-confirm_order.allow').length) {
+                goToStep('paymentMethod');
+            } else if (jQuery('#opc-shipping.allow').length) {
+                Shipping.save();
+            } else {
+                Billing.save();
+            }
         });
 
         jQuery('.continue-to-payment-methods').click(function () {
-
-            if ($(".myRadioClass:checked").length > 0) {
-                console.log("انتخاب شده");
-            }
+            if (Checkout.loadWaiting) return;
 
 
             if (jQuery('input[name="shippingoption"].shipping-method-22:checked').length > 0 || jQuery('input[name="shippingoption"].shipping-method-27:checked').length > 0) {
@@ -420,7 +435,11 @@ jQuery(document).ready(function () {
                     return;
                 }
             }
-            goToStep('paymentMethod');
+            if (jQuery('#opc-payment_method.allow, #opc-payment_info.allow, #opc-confirm_order.allow').length) {
+                goToStep('paymentMethod');
+            } else {
+                ShippingMethod.save();
+            }
         });
 
         // ----------------------------

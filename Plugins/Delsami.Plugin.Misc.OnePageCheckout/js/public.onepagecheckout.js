@@ -5,6 +5,7 @@
 var Checkout = {
     loadWaiting: false,
     failureUrl: false,
+    nextSave: null,
 
     init: function (failureUrl) {
         this.loadWaiting = false;
@@ -58,11 +59,18 @@ var Checkout = {
             }
         }
         this.loadWaiting = step;
+
+        if (!step && this.nextSave) {
+            var nextSave = this.nextSave;
+            this.nextSave = null;
+            nextSave();
+        }
     },
 
     gotoSection: function (section) {
         section = $('#opc-' + section);
         section.addClass('allow');
+        $(document).trigger('onepagecheckout_step_ready', [section]);
         //Accordion.openSection(section);
     },
 
@@ -75,6 +83,30 @@ var Checkout = {
         if (response.update_section) {
             $('#checkout-' + response.update_section.name + '-load').html(response.update_section.html);
             
+            var nextStep = $('#opc-' + response.goto_section);
+            nextStep.nextAll().removeClass('allow');
+
+            switch (response.update_section.name) {
+                case 'shipping':
+                    if ($('#co-shipping-form input[name="shipping_address_id"]:checked').length) {
+                        this.nextSave = function () { Shipping.save(); };
+                    }
+                    break;
+                case 'shipping-method':
+                    if ($('#co-shipping-method-form input[name="shippingoption"]:checked').length) {
+                        this.nextSave = function () { ShippingMethod.save(); };
+                    }
+                    break;
+                case 'payment-method':
+                    if ($('#co-payment-method-form input[name="paymentmethod"]:checked').length) {
+                        this.nextSave = function () { PaymentMethod.save(); };
+                    }
+                    break;
+                case 'payment-info':
+                    this.nextSave = function () { PaymentInfo.save(); };
+                    break;
+            }
+
             if (response.update_section.name == 'confirm-order') {
                 $('.order-info-confirm .total-info').html(
                     $('#checkout-' + response.update_section.name + '-load .order-total-hidden').html()

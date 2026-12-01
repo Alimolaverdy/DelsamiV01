@@ -343,10 +343,7 @@ body.zar-retail .checkout-page .shipping-method input.zar-shipping-radio{display
 body.zar-retail .checkout-page .shipping-method .method-list li:has(input:checked){border:2px solid var(--zar-gold-dark);background:var(--zar-blue)}
 body.zar-retail .checkout-page .shipping-addresses .button-cirlce-blue-image{width:auto;height:auto;background:none;padding:8px;color:var(--zar-gold-dark);text-decoration:underline}
 
-/* The one-page checkout keeps one final payment action, with all choices visible. */
-body.zar-retail .checkout-page .continue-to-shpping-methods,
-body.zar-retail .checkout-page .continue-to-payment-methods{display:none!important}
-body.zar-retail .checkout-page .order-info-confirm .confirm-order-next-step-button{display:block!important}
+body.zar-retail .checkout-page .order-info-confirm .confirm-order-next-step-button{display:inline-block}
 body.zar-retail .checkout-page .shipping-method .method-container{width:100%;min-width:0}
 body.zar-retail .checkout-page .shipping-method .method-container > label{display:grid!important;grid-template-columns:24px minmax(0,1fr);width:100%!important}
 body.zar-retail .checkout-page .shipping-method .method-name{width:auto!important;min-width:0;white-space:normal;word-break:normal}
